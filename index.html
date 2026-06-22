@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatMart — Belanja Pasar Tinggal Chat</title>
+<meta name="description" content="ChatMart: belanja kebutuhan harian lewat WhatsApp, dibantu AI, harga pasar transparan, gratis ongkir tanpa minimum belanja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3C8 6 7 9 7 12a5 5 0 0010 0c0-3-1-6-5-9z" fill="#fff"/></svg>
+      </span>
+      ChatMart
+    </a>
+    <div class="nav-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#cara">Cara Belanja</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#kenapa">Kenapa ChatMart</a>
+      <a href="b2b.html">Untuk Bisnis</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn btn-primary" href="https://wa.me/6281234567890?text=Halo%20ChatMart%2C%20saya%20mau%20belanja" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
+        Chat WhatsApp
+      </a>
+      <button class="nav-toggle" aria-label="Buka menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#20261F" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">AI-Powered Conversational Grocery Commerce</div>
+        <h1>Belanja pasar,<br>tinggal <span class="accent">chat.</span></h1>
+        <p class="lead">Kirim daftar belanjaanmu ke WhatsApp ChatMart. AI kami hitung harga, buat nota otomatis, kamu tinggal bayar — gratis ongkir tanpa minimum belanja.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://wa.me/6281234567890?text=Halo%20ChatMart%2C%20saya%20mau%20belanja" target="_blank" rel="noopener">Mulai Belanja</a>
+          <a class="btn btn-ghost" href="#katalog">Lihat Katalog</a>
+        </div>
+        <div class="hero-stats">
+          <div><span class="num">100%</span><span class="lbl">Harga transparan</span></div>
+          <div><span class="num">0</span><span class="lbl">Ongkir, tanpa minimum</span></div>
+          <div><span class="num">AI</span><span class="lbl">Nota otomatis</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="phone-card">
+          <img src="assets/nota-mockup.png" alt="Mockup chat WhatsApp ChatMart dengan nota belanja otomatis">
+          <div class="float-tag t1"><span class="dot"></span> Nota otomatis jadi</div>
+          <div class="float-tag t2"><span class="dot red"></span> Gratis ongkir</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trustbar">
+    <div class="wrap trust-grid">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 12l2-7h14l2 7M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7M9 21v-5h6v5"/></svg>
+        <div><div class="t-title">Gratis ongkir</div><div class="t-sub">Tanpa minimum belanja</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h11"/></svg>
+        <div><div class="t-title">Harga pasar</div><div class="t-sub">Transparan & kompetitif</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M13 2L3 14h8l-1 8 11-13h-8l1-7z"/></svg>
+        <div><div class="t-title">Diproses AI</div><div class="t-sub">Pesan & nota otomatis</div></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div><div class="t-title">Hemat waktu</div><div class="t-sub">Tanpa antre, tanpa macet</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TENTANG -->
+  <section id="tentang">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Tentang Kami</div>
+        <h2>Membawa pasar ke dalam genggamanmu</h2>
+        <p>ChatMart menghubungkan pelanggan, pedagang pasar, dan layanan logistik dalam satu ekosistem digital berbasis AI dan WhatsApp.</p>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="vm-card">
+            <h3>Visi</h3>
+            <p>Menjadi platform belanja kebutuhan harian berbasis AI dan WhatsApp terbesar di Indonesia.</p>
+          </div>
+          <div class="vm-card">
+            <h3>Misi</h3>
+            <p>Mempermudah belanja harian tanpa ke pasar, memberi harga transparan, membantu pedagang tradisional naik kelas digital, dan mengotomatisasi layanan lewat AI.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="chat-values">
+            <div class="cv-card">
+              <div class="cv-letter">C</div>
+              <h4>Convenience</h4>
+              <p>Belanja semudah mengirim chat.</p>
+            </div>
+            <div class="cv-card">
+              <div class="cv-letter">H</div>
+              <h4>Honest Pricing</h4>
+              <p>Harga transparan dan dapat diverifikasi.</p>
+            </div>
+            <div class="cv-card">
+              <div class="cv-letter">A</div>
+              <h4>Automation</h4>
+              <p>Proses otomatis menggunakan AI.</p>
+            </div>
+            <div class="cv-card">
+              <div class="cv-letter">T</div>
+              <h4>Trust</h4>
+              <p>Layanan terpercaya, kualitas terjamin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA BELANJA -->
+  <section id="cara" class="cara">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center;">
+        <div class="eyebrow" style="color:#cfe3d4;">Cara Belanja</div>
+        <h2>Selesai dalam lima langkah</h2>
+        <p>Tanpa install aplikasi. Tanpa ribet.</p>
+      </div>
+
+      <div class="receipt reveal">
+        <div class="receipt-head">
+          <div style="font-family:'Fraunces',serif;font-weight:700;font-size:18px;color:var(--green-deep);">NOTA BELANJA CHATMART</div>
+          <div class="mono">chat.belanja.beres</div>
+        </div>
+
+        <div class="receipt-line">
+          <span class="receipt-num">01</span>
+          <div class="receipt-text"><h4>Mulai chat</h4><p>Dari Instagram, website, atau scan QR.</p></div>
+        </div>
+        <div class="receipt-line">
+          <span class="receipt-num">02</span>
+          <div class="receipt-text"><h4>Kirim daftar belanja</h4><p>Ketik kebutuhanmu langsung ke WhatsApp.</p></div>
+        </div>
+        <div class="receipt-line">
+          <span class="receipt-num">03</span>
+          <div class="receipt-text"><h4>AI buat nota otomatis</h4><p>Harga dan total dihitung seketika.</p></div>
+        </div>
+        <div class="receipt-line">
+          <span class="receipt-num">04</span>
+          <div class="receipt-text"><h4>Bayar QRIS, transfer, atau COD</h4><p>Pilih cara bayar yang paling nyaman.</p></div>
+        </div>
+        <div class="receipt-line">
+          <span class="receipt-num">05</span>
+          <div class="receipt-text"><h4>Kurir antar ke rumah</h4><p>Gratis ongkir, tanpa minimum belanja.</p></div>
+        </div>
+
+        <div class="receipt-total">
+          <span class="mono">TOTAL</span>
+          <span class="status mono">Belanja Beres ✓</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG -->
+  <section id="katalog">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Katalog Produk</div>
+        <h2>Sayur segar, harga pasar, hari ini</h2>
+        <p>Ketuk kategori untuk melihat produk, lalu kirim langsung ke chat.</p>
+      </div>
+
+      <div class="filter-tabs reveal">
+        <button class="tab active" data-filter="semua">Semua</button>
+        <button class="tab" data-filter="sayur">Sayur</button>
+        <button class="tab" data-filter="buah">Buah</button>
+        <button class="tab" data-filter="bumbu">Bumbu</button>
+        <button class="tab" data-filter="sembako">Sembako</button>
+      </div>
+
+      <div class="product-grid reveal" id="productGrid">
+        <!-- cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- KENAPA CHATMART -->
+  <section id="kenapa">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Kenapa ChatMart</div>
+        <h2>Lebih cepat dari marketplace, lebih praktis dari pasar</h2>
+      </div>
+      <div class="compare reveal">
+        <div class="compare-card old">
+          <h3>Belanja cara lama</h3>
+          <div class="compare-row"><svg viewBox="0 0 24 24" fill="none" stroke="#A8351F" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Ke pasar, macet di jalan</div>
+          <div class="compare-row"><svg viewBox="0 0 24 24" fill="none" stroke="#A8351F" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Antre dan tawar-menawar</div>
+          <div class="compare-row"><svg viewBox="0 0 24 24" fill="none" stroke="#A8351F" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Harga tidak pasti</div>
+          <div class="compare-row"><svg viewBox="0 0 24 24" fill="none" stroke="#A8351F" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Angkut belanjaan sendiri</div>
+        </div>
+        <div class="compare-card new">
+          <h3>Belanja cara ChatMart</h3>
+          <div class="compare-row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Chat WhatsApp dari rumah</div>
+          <div class="compare-row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Nota otomatis dari AI</div>
+          <div class="compare-row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Harga transparan sejak awal</div>
+          <div class="compare-row"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Diantar gratis ke depan rumah</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Ketik daftar belanjaanmu sekarang, biar ChatMart yang urus sisanya.</h2>
+        <a class="btn btn-primary" href="https://wa.me/6281234567890?text=Halo%20ChatMart%2C%20saya%20mau%20belanja" target="_blank" rel="noopener">Chat Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C8 6 7 9 7 12a5 5 0 0010 0c0-3-1-6-5-9z" fill="#fff"/></svg></span>
+          <span>ChatMart</span>
+        </div>
+        <p style="font-size:14px;max-width:260px;">Belanja kebutuhan harian semudah mengirim chat. Harga pasar, gratis ongkir, dibantu AI.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#cara">Cara Belanja</a></li>
+          <li><a href="#katalog">Katalog Produk</a></li>
+          <li><a href="#kenapa">Kenapa ChatMart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Untuk Bisnis</h4>
+        <ul>
+          <li><a href="b2b.html">Supply Cafe & Resto</a></li>
+          <li><a href="b2b.html">Supply Hotel & Catering</a></li>
+          <li><a href="b2b.html">Gabung Jadi Mitra Pasar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp Order</a></li>
+          <li><a href="https://instagram.com/chatmart.id" target="_blank" rel="noopener">Instagram @chatmart.id</a></li>
+          <li><a href="mailto:halo@chatmart.id">halo@chatmart.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ChatMart Indonesia. Belanja Tinggal Chat.</span>
+      <span>#GratisOngkir #ChatMartTech #BelanjaLewatWA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Product data ----
+  const products = [
+    {name:"Tomat", unit:"per kg", price:8000, cat:"sayur", icon:`<svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7" fill="#D6492F"/><path d="M12 7c-1.5-2-3-2.6-4-2.4.6 1.2 1.6 2 2.4 2.4" stroke="#1B6B3C" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`},
+    {name:"Wortel", unit:"per kg", price:12000, cat:"sayur", icon:`<svg viewBox="0 0 24 24"><path d="M9 6l6 6-7 7-2-2 7-7-4-4z" fill="#E07A2C"/><path d="M9 6c-1-2-2-3-4-3 0 2 1 3 3 4" stroke="#1B6B3C" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`},
+    {name:"Cabai Merah", unit:"per kg", price:25000, cat:"sayur", icon:`<svg viewBox="0 0 24 24"><path d="M6 9c1-2 3-3 5-3 4 0 7 3 7 7 0 3-2 5-5 5-4 0-7-5-7-9z" fill="#D6492F"/><path d="M6 9c-1-1-1.5-2-1-3.4" stroke="#1B6B3C" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`},
+    {name:"Bayam", unit:"per ikat", price:5000, cat:"sayur", icon:`<svg viewBox="0 0 24 24"><path d="M12 20V8M12 8C9 8 7 6 6 3c3 0 5 2 6 5zM12 8c3 0 5-2 6-5-3 0-5 2-6 5zM12 13c-2.5 0-4.5-1.5-5.5-4 2.7 0 4.5 1.5 5.5 4zM12 13c2.5 0 4.5-1.5 5.5-4-2.7 0-4.5 1.5-5.5 4z" stroke="#1B6B3C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`},
+    {name:"Jeruk", unit:"per kg", price:18000, cat:"buah", icon:`<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="#E0922C"/><path d="M12 6v2M10 6.4l1 1.8M14 6.4l-1 1.8" stroke="#1B6B3C" stroke-width="1.6" stroke-linecap="round"/></svg>`},
+    {name:"Pisang", unit:"per sisir", price:15000, cat:"buah", icon:`<svg viewBox="0 0 24 24"><path d="M6 17c0-6 3-11 9-12-1 1-1 2-.5 3 4 1 5 6 2 10-3 4-9 3-10.5-1z" fill="#E0C32C"/></svg>`},
+    {name:"Apel", unit:"per kg", price:32000, cat:"buah", icon:`<svg viewBox="0 0 24 24"><path d="M12 9c2-2 5-1.5 5.5 1.5.5 3-1.5 6.5-5.5 6.5s-6-3.5-5.5-6.5C7 7.5 10 7 12 9z" fill="#D6492F"/><path d="M12 9V5" stroke="#1B6B3C" stroke-width="1.6" stroke-linecap="round"/></svg>`},
+    {name:"Bawang Merah", unit:"per kg", price:30000, cat:"bumbu", icon:`<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5.5" ry="6.5" fill="#A8351F"/><path d="M12 7.5V4" stroke="#1B6B3C" stroke-width="1.6" stroke-linecap="round"/></svg>`},
+    {name:"Bawang Putih", unit:"per kg", price:35000, cat:"bumbu", icon:`<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5.5" ry="6.5" fill="#EFEAD9" stroke="#D8D0BB"/><path d="M12 7.5V4" stroke="#1B6B3C" stroke-width="1.6" stroke-linecap="round"/></svg>`},
+    {name:"Jahe", unit:"per kg", price:28000, cat:"bumbu", icon:`<svg viewBox="0 0 24 24"><path d="M6 16c-1-4 1-8 5-9 1 2 0 3-1 4 2-1 4 0 4 2-2 0-3 1-3 3 1-1 3-1 4 1-3 2-7 2-9-1z" fill="#E0922C"/></svg>`},
+    {name:"Beras", unit:"per kg", price:14000, cat:"sembako", icon:`<svg viewBox="0 0 24 24"><rect x="6" y="9" width="12" height="11" rx="1.5" fill="#EFEAD9" stroke="#D8D0BB"/><path d="M6 9l1-3h10l1 3" fill="none" stroke="#D8D0BB" stroke-width="1.3"/><circle cx="10" cy="14" r="1" fill="#E0C32C"/><circle cx="14" cy="16" r="1" fill="#E0C32C"/><circle cx="11" cy="17" r="1" fill="#E0C32C"/></svg>`},
+    {name:"Telur Ayam", unit:"per kg", price:28000, cat:"sembako", icon:`<svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="6.5" fill="#EFEAD9" stroke="#D8D0BB"/></svg>`},
+    {name:"Minyak Goreng", unit:"per liter", price:18000, cat:"sembako", icon:`<svg viewBox="0 0 24 24"><path d="M9 4h6v3l2 2v11a1 1 0 01-1 1H8a1 1 0 01-1-1V9l2-2V4z" fill="#E0922C" opacity=".9"/><rect x="9" y="4" width="6" height="2" fill="#1B6B3C"/></svg>`},
+  ];
+
+  const grid = document.getElementById('productGrid');
+  const waBase = "https://wa.me/6281234567890?text=";
+
+  function render(filter){
+    grid.innerHTML = "";
+    products.filter(p => filter==="semua" || p.cat===filter).forEach(p => {
+      const msg = encodeURIComponent(`Halo ChatMart, saya mau pesan ${p.name} (${p.unit})`);
+      const card = document.createElement('div');
+      card.className = 'pcard';
+      card.innerHTML = `
+        <div class="icon-wrap">${p.icon}</div>
+        <div class="pname">${p.name}</div>
+        <div class="punit">${p.unit}</div>
+        <div class="pfoot">
+          <span class="pprice mono">Rp${p.price.toLocaleString('id-ID')}</span>
+          <a class="padd" href="${waBase}${msg}" target="_blank" rel="noopener" aria-label="Tambah ${p.name} ke chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </a>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+  render('semua');
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      render(tab.dataset.filter);
+    });
+  });
+
+  // ---- Mobile nav ----
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#FAF6EC;padding:20px 28px;gap:18px;border-bottom:1px solid #D8D0BB;';
+  });
+
+  // ---- Scroll reveal ----
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
