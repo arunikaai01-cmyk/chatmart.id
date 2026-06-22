@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatMart Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  /* ── Brand gradient (sampled from ChatMart logo) ── */
+  --lime:#70D53C;
+  --lime-mid:#4DC439;
+  --green:#25B03D;
+  --green-mid:#1CA53A;
+  --green-deep:#15A23D;
+  --logo-gradient:linear-gradient(145deg,#70D53C 0%,#25B03D 50%,#0E8A30 100%);
+  --logo-gradient-h:linear-gradient(90deg,#70D53C 0%,#25B03D 50%,#0E8A30 100%);
+
+  /* ── Admin dark surfaces (deep forest tones) ── */
+  --bg:#080F09;
+  --panel:#0C1710;
+  --panel2:#102015;
+  --border:#162B1C;
+  --border2:#1E3D26;
+
+  /* ── Text ── */
+  --ink:#ECF8EE;
+  --ink-soft:#6DAE7E;
+  --ink-mute:#2E5C3A;
+
+  /* ── Semantic ── */
+  --red:#F04A4A;
+  --red-pale:#2A1010;
+  --amber:#F0A832;
+  --amber-pale:#261C06;
+  --blue:#4AB8F0;
+  --blue-pale:#081828;
+
+  --radius:12px;
+  --display:'Baloo 2',sans-serif;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --mono:'Space Mono',monospace;
+}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;overflow:hidden;}
+
+/* ── LAYOUT ── */
+.app{display:grid;grid-template-columns:220px 1fr;grid-template-rows:56px 1fr;height:100vh;}
+
+/* ── TOPBAR ── */
+.topbar{
+  grid-column:1/-1;background:var(--panel);
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;gap:16px;position:sticky;top:0;z-index:50;
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);}
+.logo-badge{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--lime),var(--green));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 2px var(--bg), 0 0 0 3px var(--green-dim);
+  flex-shrink:0;
+}
+.logo-badge svg{width:17px;height:17px;}
+.topbar-center{display:flex;align-items:center;gap:10px;flex:1;max-width:380px;}
+.search{
+  flex:1;background:var(--panel2);border:1px solid var(--border2);
+  border-radius:var(--radius-sm);padding:8px 12px;
+  color:var(--ink);font-family:var(--font);font-size:13px;outline:none;
+}
+.search::placeholder{color:var(--ink-mute);}
+.search:focus{border-color:var(--green-dim);}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.wa-status{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(112,213,60,.1);color:var(--lime);border:1px solid rgba(112,213,60,.2);}
+.wa-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ai-status{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(70,184,240,.1);color:var(--blue);border:1px solid rgba(70,184,240,.2);}
+.icon-btn{width:34px;height:34px;border-radius:var(--radius-sm);background:var(--panel2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-soft);}
+.icon-btn:hover{background:var(--border2);color:var(--ink);}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--logo-gradient);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--bg);cursor:pointer;}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  background:var(--panel);border-right:1px solid var(--border2);border-top:2px solid transparent;background-clip:padding-box;
+  padding:16px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;
+}
+.nav-section{font-family:var(--font);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--ink-mute);text-transform:uppercase;padding:12px 10px 6px;}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);
+  cursor:pointer;color:var(--ink-soft);font-weight:600;font-size:13.5px;font-family:var(--font);
+  position:relative;transition:background .12s, color .12s;
+}
+.nav-item:hover{background:var(--panel2);color:var(--ink);}
+.nav-item.active{background:linear-gradient(90deg,rgba(112,213,60,.12),rgba(112,213,60,.04));color:var(--lime);border-left:2.5px solid var(--lime);padding-left:9.5px;}
+.nav-item svg{width:16px;height:16px;flex-shrink:0;}
+.nav-badge{margin-left:auto;background:var(--logo-gradient);color:#fff;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;font-family:var(--mono);}
+.nav-badge.red{background:var(--red);}
+.sidebar-bottom{margin-top:auto;padding-top:16px;border-top:1px solid var(--border);}
+
+/* ── MAIN ── */
+.main{overflow-y:auto;padding:20px;}
+
+/* ── SECTION VIEWS ── */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ── STAT CARDS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;}
+.stat-label{font-family:var(--font);font-size:12px;color:var(--ink-soft);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.stat-num{font-family:var(--display);font-size:26px;font-weight:700;color:var(--ink);line-height:1;}
+.stat-sub{font-size:12px;color:var(--ink-soft);margin-top:5px;display:flex;align-items:center;gap:5px;}
+.stat-sub .up{color:var(--green);}
+.stat-sub .down{color:var(--red);}
+
+/* ── TABLE ── */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.section-head h2{font-size:17px;font-weight:800;font-family:var(--display);}
+.section-head .actions{display:flex;gap:8px;}
+.btn{padding:8px 16px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-family:var(--font);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:opacity .15s;}
+.btn:hover{opacity:.85;}
+.btn-primary{background:var(--logo-gradient);color:#fff;box-shadow:0 4px 14px rgba(37,176,61,.35);}
+.btn-ghost{background:var(--panel2);color:var(--ink-soft);border:1px solid var(--border2);}
+.btn-ghost:hover{color:var(--ink);}
+.btn-sm{padding:5px 11px;font-size:12px;}
+
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.filter-btn{padding:6px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--border2);color:var(--ink-soft);font-weight:700;font-size:12.5px;cursor:pointer;transition:.12s;}
+.filter-btn.active, .filter-btn:hover{background:var(--green-pale);border-color:var(--green-dim);color:var(--green);}
+
+.table-wrap{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+thead tr{border-bottom:1px solid var(--border2);}
+th{padding:11px 14px;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-mute);font-weight:700;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s;cursor:pointer;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--panel2);}
+td{padding:12px 14px;font-size:13.5px;vertical-align:middle;}
+.order-id{font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+.customer{font-weight:700;color:var(--ink);}
+.phone{font-size:12px;color:var(--ink-soft);}
+.price{font-family:var(--mono);font-weight:700;color:#A9DE5C;}
+
+/* ── STATUS BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;}
+.badge.new{background:var(--blue-pale);color:var(--blue);}
+.badge.new::before{background:var(--blue);}
+.badge.processing{background:var(--amber-pale);color:var(--amber);}
+.badge.processing::before{background:var(--amber);}
+.badge.sent{background:rgba(37,176,61,.15);color:#5DD46A;}
+.badge.sent::before{background:#5DD46A;}
+.badge.done{background:#1a2a1a;color:#6ECF6E;}
+.badge.done::before{background:#6ECF6E;}
+.badge.cancel{background:var(--red-pale);color:var(--red);}
+.badge.cancel::before{background:var(--red);}
+.badge.cod{background:#2A1E0A;color:var(--amber);}
+.badge.cod::before{background:var(--amber);}
+.badge.paid{background:var(--green-pale);color:var(--green);}
+.badge.paid::before{background:var(--green);}
+
+/* ── ORDER DETAIL PANEL ── */
+.panel-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);align-items:flex-start;justify-content:flex-end;}
+.panel-overlay.open{display:flex;}
+.order-panel{
+  width:440px;height:100vh;background:var(--panel);border-left:1px solid var(--border);
+  overflow-y:auto;display:flex;flex-direction:column;animation:slideIn .2s ease;
+}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.panel-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--panel);z-index:1;}
+.panel-header h3{font-size:16px;font-weight:800;font-family:var(--display);}
+.panel-close{background:none;border:none;cursor:pointer;color:var(--ink-soft);padding:4px;}
+.panel-body{padding:20px;flex:1;}
+.panel-section{margin-bottom:20px;}
+.panel-section h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-mute);font-weight:700;margin-bottom:10px;}
+.info-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.info-row:last-child{border-bottom:none;}
+.info-row .lbl{color:var(--ink-soft);}
+.info-row .val{font-weight:700;}
+.nota-items{background:var(--panel2);border-radius:var(--radius-sm);padding:14px;}
+.nota-item{display:flex;justify-content:space-between;padding:6px 0;font-size:13.5px;border-bottom:1px dashed var(--border);}
+.nota-item:last-child{border-bottom:none;}
+.nota-total{display:flex;justify-content:space-between;padding:10px 0 0;font-weight:800;font-family:var(--mono);font-size:15px;border-top:1.5px solid var(--border2);margin-top:6px;}
+.wa-msg-box{background:var(--panel2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:12px;font-size:13px;color:var(--ink-soft);font-family:var(--mono);line-height:1.7;white-space:pre-wrap;}
+.panel-actions{padding:16px 20px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;background:var(--panel);position:sticky;bottom:0;}
+
+/* ── CHAT VIEW ── */
+.chat-layout{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 96px);background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.chat-list{border-right:1px solid var(--border);overflow-y:auto;}
+.chat-list-header{padding:14px 16px;border-bottom:1px solid var(--border);font-weight:800;font-size:15px;}
+.chat-item{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:.1s;}
+.chat-item:hover,.chat-item.active{background:var(--panel2);}
+.chat-item .ci-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}
+.chat-item .ci-name{font-weight:700;font-size:13.5px;}
+.chat-item .ci-time{font-size:11px;color:var(--ink-mute);}
+.chat-item .ci-preview{font-size:12.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chat-item .ci-unread{background:var(--green);color:var(--bg);font-size:11px;font-weight:800;border-radius:999px;padding:1px 6px;font-family:var(--mono);}
+.chat-window{display:flex;flex-direction:column;}
+.chat-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:var(--logo-gradient);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--bg);}
+.chat-info .name{font-weight:800;font-size:14.5px;font-family:var(--display);}
+.chat-info .num{font-size:12px;color:var(--ink-soft);}
+.chat-ai-toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-soft);}
+.toggle{width:40px;height:22px;border-radius:999px;background:var(--green-pale);border:1px solid var(--green-dim);position:relative;cursor:pointer;transition:.2s;}
+.toggle.on{background:var(--logo-gradient);}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;}
+.toggle.on::after{left:20px;}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;}
+.msg{max-width:75%;}
+.msg.in{align-self:flex-start;}
+.msg.out{align-self:flex-end;}
+.msg-bubble{padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;}
+.msg.in .msg-bubble{background:var(--panel2);color:var(--ink);border-bottom-left-radius:4px;}
+.msg.out .msg-bubble{background:var(--logo-gradient);color:#fff;border-bottom-right-radius:4px;}
+.msg.ai .msg-bubble{background:var(--blue-pale);color:var(--blue);border:1px solid rgba(74,184,240,.2);}
+.msg-meta{font-size:11px;color:var(--ink-mute);margin-top:3px;padding:0 4px;}
+.msg.out .msg-meta{text-align:right;}
+.ai-label{font-size:10.5px;font-weight:700;color:var(--blue);margin-bottom:3px;letter-spacing:.05em;}
+.chat-input-area{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;}
+.chat-input{flex:1;background:var(--panel2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:10px 14px;color:var(--ink);font-family:var(--font);font-size:13.5px;resize:none;outline:none;}
+.chat-input:focus{border-color:var(--green-dim);}
+
+/* ── PRODUK VIEW ── */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+.prod-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;}
+.prod-icon{width:48px;height:48px;border-radius:50%;background:var(--logo-gradient);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.prod-name{font-weight:800;font-size:15px;font-family:var(--display);}
+.prod-cat{font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+.prod-price{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--lime);}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+.prod-stock{font-size:12px;color:var(--ink-soft);}
+.prod-stock.low{color:var(--amber);}
+
+/* ── ANALYTICS ── */
+.analytics-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px;}
+.chart-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;}
+.chart-card h3{font-size:14.5px;font-weight:800;font-family:var(--display);margin-bottom:14px;}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:120px;}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.bar{width:100%;background:var(--logo-gradient);border-radius:4px 4px 0 0;min-height:4px;transition:height .4s ease;}
+.bar-label{font-size:10.5px;color:var(--ink-mute);font-family:var(--mono);}
+.top-items{display:flex;flex-direction:column;gap:8px;}
+.top-item{display:flex;align-items:center;gap:10px;}
+.top-item .rank{font-family:var(--mono);font-size:11px;color:var(--ink-mute);width:20px;flex-shrink:0;}
+.top-item .name{flex:1;font-size:13px;font-weight:700;}
+.top-item .bar-bg{flex:2;height:6px;background:var(--border2);border-radius:999px;overflow:hidden;}
+.top-item .bar-fill{height:100%;background:var(--logo-gradient-h);border-radius:999px;}
+.top-item .count{font-family:var(--mono);font-size:12px;color:var(--ink-soft);width:32px;text-align:right;}
+
+/* ── TOAST ── */
+.toast{font-family:var(--font);position:fixed;bottom:24px;right:24px;background:var(--panel2);border:1px solid var(--green-dim);color:var(--ink);padding:12px 18px;border-radius:var(--radius);font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:200;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast .tick{color:var(--green);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:999px;}
+</style>
+</head>
+<body>
+
+<!-- ── PASSWORD GATE ── -->
+<div id="gate" style="
+  position:fixed;inset:0;z-index:9999;
+  background:#080F09;
+  display:flex;align-items:center;justify-content:center;
+">
+  <div style="
+    background:#0C1710;border:1px solid #1E3D26;border-radius:16px;
+    padding:40px 36px;width:100%;max-width:360px;text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,.6);
+  ">
+    <div style="
+      width:64px;height:64px;border-radius:50%;
+      background:linear-gradient(145deg,#70D53C,#25B03D,#0E8A30);
+      margin:0 auto 20px;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 0 0 3px #080F09,0 0 0 5px #25B03D;
+      overflow:hidden;
+    "><img id="gate-logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+    <div style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;color:#ECF8EE;margin-bottom:4px;">ChatMart Admin</div>
+    <div style="font-size:13px;color:#6DAE7E;margin-bottom:28px;font-family:'Plus Jakarta Sans',sans-serif;">Masukkan password untuk melanjutkan</div>
+    <input id="pwd-input" type="password" placeholder="Password admin…" style="
+      width:100%;padding:13px 16px;background:#102015;
+      border:1.5px solid #1E3D26;border-radius:10px;
+      color:#ECF8EE;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;
+      outline:none;margin-bottom:12px;box-sizing:border-box;
+      transition:border-color .15s;
+    " onkeydown="if(event.key==='Enter')checkPwd()">
+    <button onclick="checkPwd()" style="
+      width:100%;padding:13px;border:none;border-radius:10px;cursor:pointer;
+      background:linear-gradient(145deg,#70D53C,#25B03D,#0E8A30);
+      color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;
+      box-shadow:0 4px 14px rgba(37,176,61,.4);transition:opacity .15s;
+    " onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Masuk</button>
+    <div id="pwd-error" style="color:#F04A4A;font-size:13px;margin-top:10px;font-family:'Plus Jakarta Sans',sans-serif;display:none;">Password salah. Coba lagi.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Set logo
+  var logoEl = document.getElementById('gate-logo');
+  var dashLogo = document.querySelector('.logo-badge img');
+  if(dashLogo) logoEl.src = dashLogo.src;
+
+  // Check if already logged in this session
+  if(sessionStorage.getItem('cm_auth')==='1'){
+    document.getElementById('gate').style.display='none';
+  }
+
+  // Focus input
+  setTimeout(function(){ document.getElementById('pwd-input').focus(); }, 100);
+})();
+
+function checkPwd(){
+  // Ganti 'chatmart2026' dengan password pilihan kamu
+  var pwd = document.getElementById('pwd-input').value;
+  var err = document.getElementById('pwd-error');
+  var input = document.getElementById('pwd-input');
+  if(pwd === 'chatmart2026'){
+    sessionStorage.setItem('cm_auth','1');
+    var gate = document.getElementById('gate');
+    gate.style.transition='opacity .3s';
+    gate.style.opacity='0';
+    setTimeout(function(){ gate.style.display='none'; }, 300);
+  } else {
+    err.style.display='block';
+    input.style.borderColor='#F04A4A';
+    input.value='';
+    input.focus();
+    setTimeout(function(){ err.style.display='none'; input.style.borderColor='#1E3D26'; }, 2500);
+  }
+}
+</script>
+
+
+<div class="app">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="logo" style="font-family:var(--display);">
+      <div class="logo-badge"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAA+zElEQVR42u29d5gdxbE+XFU9c/LZvFrtSqscQRERhAiysDEmOAAmGRMcAAOWMdfXxoATTtcR7meSsX82BgeETbKxwSRjBEggkEA5x1XcvHv2pJnuqu+Pnpk94Pt8nxCCy+9e9QN69qQ5c7q6K7z1VjXAoXFoHBqHxqFxaBwah8ahcWgcGofGoXFo/G8a+H/NjVaM6EkRqXwYPcnMInJIAG93xokIEQ94QomIiN7j8njPCcDOGjMzc+Xzzc3N9fX1Y8aMicfjM6ZPHzlqVPQGuy22bdu2fPlyANi2bdvOnTv37NnzJnEqpf71socE8Ib1blerfaa+vn7WrFkzZ8488sgjR48ePWbMmNra2v28Wk9Pz5YtW3bt2rVo0aJly5atWbNm165dlZIwxrxH9gS+R5a81to+HDNm9Nlnf/zEE0886qijmpqa3qTcjTEQzFwwf/gGIQIA2gtWfrC/v2/Zsteefvrphx56aO3atfZJpVSlvP83DiJSStm/M5nM+eef/8gjjwwM5CQcWmvP8zyv7PllX3va+IYNs/zXg0VYDBttfF97nl/2fM/zPK119JZyufz8889/4QtfaG5urhT//+qpHz9hwk033bRly5ZomjzP83zP155vfP6X+TZsijrf53d2lfe0l9vay21d3p5+v7ukC4bNm4XCrI2vje/7nud50fM9PT233nrrMccc898uhv8GFWRVMACMHz9+/vz5n/70p9PpNABoo0EECBFQkRpU6H7H7tLW3eWt7eXtXf7uPt1Z4gEDZWafwUcAhSpGcZcSScpUOfU1TlNTfGRLYnxTbFSV0xhdx7ABq78EHMcBAAH5y8OP/PinP33xxRftjb37/hK+ywvfLsAxY8Zce+21l156aSaTAQDtayBABIWOvaMB07+psHJt7tXN+VXt5e0DuteAj4gKSYFySBGiAkQEBEEEABYQAWb2WTSixFUsQ7UNsRGjUlPHpY8ZmZyepAwAgIARDYDM7CjH2o1HHnnkO9/5zrJlyyrXx/80ATiOo7Umoquvvvqmm26yLo3v+0qRgChyAMDj8qrcK0t6/7E6t6RL7xExDjpxjLnooiIQARAEQQBEoODumRAJxNpgCoyxCDCIz6AZPIWqzm0dnz5qSuYDY1NHORQDAMMaAZnF6p9yuXz77bd/61vfyuVy7+ZWeDcEYP10Zp4xY8btt982Z85xFVMPVtu0l/cs7P7b4u4ndxW3GvATlHAphggCQiCIiCgIiABWAITh3yiIQoD2VUIQEUD7HlBIhAjCWjwtRQdVc3L89KpTZ2Y/XOUMCcSAxIYd5QDC+nXrbrjxxoceesju13fBR8J3TeN/9rOfvfnmm7PZrPZ9UkqA7arfXdr+WPufFnU/0eN3JCgZpzgCCLAABxrGTjdZLQUIYu9bIdgNQQiIgACE1pIGAkABJCs2seoLRbQUDZRrYk3TsqfNrjm/1hkOACwGBTWz6zgAcMcdd3z5y18uFArvgjrCd0HtNDU13Xrrreeccw6AaG1IEQAQUq/f/dDue57p/HNO96SdrEOuiCCw1TB2ciEUACm0OieQAYoCRBEBsXIiQkJSgBB8SggCiVkB2M8SoEJiKHuSz7p1R1afM6f6kpSqZjEAKCwi4jjOq6++etFFF61bt+6dlgG+07M/d+7c3957b+uIEdYARAv/yfa/LNj1y32ltoyTVaREGAAQBRAIrH4XRAiUDwICEgghonWUgAFBCQBI+Cm7TyTcAagC4I4HzUZkJ0AUEov2eKAhNmpew5XTs2cEWwHIaOO4Tl9f3/nnn//3v//9HTUJ6h2d/UsvvfT3v/99Q2Oj9rVylDW2O4vbf7r5mw/t/p1mnXYyAsAiCKFyASC7LBARKZCB2CcAAYNX7Dut6omw0sDNrHhn6CkFf4crzr4XAGOYKnH/mtwT+7wNw5LT7Fawqz6VSl34yU/29fUtXrz4nYsS1Ds3+/Pnz7/rrrtc12VmUoSARPR0+9++t/66rYVNWacaEVk4mFpAQEABFAn0DNodYf11Czvb/zG07fZ/K5xgTrFCGARIoTpDiZBsCbSSgIgIsEInRsk9pTWr8o9Xuy1D4+MBBMmqNzn11FNbW1sfffTRyI1+rwvAzv6XvvSlW265RWtt16IiZcDcufWnv9r2M0RMqJQBLcICEq1JgmgbYMUitS8qjJZ1uLoFK7wsO6OBBQ7kh4CCEu0PiL4LUCB6MwoKA7uY1FxclXvMk+KY9LGEJMAIaIw58sgjJ02a9PDDD/+X6Yf3lgDs7F977bU//elPjVX6KIpUt9f1zfVf+Uf736ucagBgG48G0y2BbQUM8bVoudsHhMFLHKqgShOG1iJUGjUMnNJgmvEN10cL5EXfYM22gChULsU351/c7a0alzohTikGVqS0r6dNnzZ58uSHH374oG8CddBn/4tf/KJd+5HJ3Zbfcv3qa9bnVlepag3GrruK6aNIT2Oo+WFQHAESChUaPVD8wTwGk40VmiuUI7xhosXKUiTUSPZSg7oJEVDilGkvbdpcfHFManZa1bIYpRzf96dNm5bNZh9//HGrVN9zArCzf/HFF//85z8PZ18UOWv7V3915TUd3r40ZTVoCLV4MHGRQg/8yXBqrYJBISAEBJDIDAZ6SkIlFF5GArUDiKjQCeYTCIOLIVhjHmwDCraG3YoCgRQQBTiuUjmzb23h2THJ2Vm3kcE45GitjzvuuL7e3kWLFjmOc7BkcHA0mnUbjjnmmH/84x+xWIww0Dxr+ld9ZeUXS6aYUHEjBjF0URCUINmpRAHrs9uACy1qJAhIiL6UDXtximvxkiqpAoUvFWGw3UFCgBSKo8R5lxwQRoCESgpYHxcIBICjmAABAAQFCK18xd4hgRA6PhdTTtUnW+5sjk9i0SAkIkqpU0455cknnzxY8cFBEIC994bGxucXLpwwYYLRGhQqVJsHNn3x9avzJhdXCQYzCOMQEiCBRRdCjQBCdirtkyAOqRIXWxOjLxh+WVN82Mq+JQ/tuatCcQgJIFnwJ4CGCBARy1I8qeG82TWnelx8tvN3qwdeSFCKwQACigTRgECg9kQQ7c1ExkRsnEFAPhfSTt2nh/+qITaaxQgDIuZyuVmzZm3evPmgYBXqYC3/BQsWHHvssdr3yVEKVUe549qVX+j2uxIqyWJCxW29SkRBa/fs7EmFHQ71ChnhpMp+f/Jdk7LTamMNk7LTXYov63s+RrGKBBiGusNuICdvcrNrT79k+I017pD6WMsR1R9cm3upy9vlUExCP2lQW4WmAqLgIUq+AbCwg/Gi6d9UXDwl88G4SgOCiCSTyRNOOOG3v/3tQdkB9PZn37r8Z5xxhu/75CgAKJnSjauv31XclVApzcyCwAAsYtUNAAMbYRYwIiwsACwQPhQWQFB9Xu78lsuHJIZ6xtOstegZVcc56DKICDIgCzAIg7BVJIIioplnZN9nRPumrNknpLOG/huIskCqgLAwi/12EbH3FdySvZPAHgkAkBGOU6ajtOWPe68z4ltTpLWeOXPm9773PWNMlFb679kB1ic7/PDD77///oDNAKxI/WDDf/yj/Zlqp8YXHbkwg/9Ey2xwyWFgHBEEgFD1+7nDMzM+P/YrAuKgIyAOOWv6X3uu429xlZQ3XieQKgABFfz88PiEw6uPAgCFDgPXxYYWTH5N7qWESnHgrmK48jGIGkTCK2B0OQRCIEHjUnJveYMPpYnpExiMImWMmTNnztKlSy1Y9HYcU3r7Arj11ltTqZSI2Gl6ZNcjD+18qMap81iLiDAI2HUtLMIcrD2BADQTQLZBqdjoFHw2rPGK0f+mSIGAiDjkbOhfc/eWnxG4dpdEiXkRYBEGEBGfTQxTj+753ZLOhYocFiZAFj696bLm+LiSKYIoEWsIlAgxg70XBmBAAeLgmiiAbENwQS06pepf6P7d8tzfFToCbNlKd955Z1VV1duMztTbVP2XX375/PnztdZIqEhtzW/76orrYhi3SKZNoUgEy1TYfAkjW+u72BUogASqs9R9zrCLTh/2McMGABSphbufuXbxZ3wsJmIJG9wKShQoCNoFjCIigvlS8aGNv49jZnrDkSyMCC7FG9xhi7v/GlMxCYIw63yKoEQ+Edln7A0LQsXCFhEEtSG/6PDs+zNOLYCw4ZraGtd1rUd0wJvgAAVgZd7U1LRgwYJUKgUASCgg16+8YdvA9oRKVlo8DHGwYG/LYFgVRKHhuxGo6BeHxlq/OfX7Lrn2i/I6/+VFny9DPp1IgZIAc4tstlUfoQHXxrAGFPeVvS/NbflQXaLORt1DE6P2FLdvKaxIUEYCXW8/Noh8BCGBVGpFu2ZIQBCdgu7t9NpmVp8OIIjEzEcdedSjf3107969Bxwh0wErH2b+2tduHDp0KBsGBEJ6eNcjL3e9nHWrtBi79IWB7V62GRZr8RAtymZEDIsRYAYRZAFmyHul+eP/LetmbfqckH6x4o7tuU3ZVBUTi/UTrRcqJMFGIGuB2QZUCuKxWEkP3PLqdyM/W0A+3vLFLA7xjCehmbXG34gwgLGqLPAFgMOggAXtM1pMQtWsHVj4St8jhMrut3gi/u2bbno7WkgdsOofM2bMz3/+c8dxAYGIuryuG1d+bdCtFLs2A1dRonUfBf8QKA6QQB4Eqrfc+/6mD3163GVGrPJx1nSv+c4rN9Zla9w4KocoCqIAMdoHYUwrAAjCAMwmDsnV7Stbs2Mn1k1mEQFJO9kEZV/pfTKh0hLklyX0fwMsVcLQOAzUrD8qYbQuhKqtvPqIqjNiKokAzDJx4sTnnntu69atB6aI6MD0j4hcf/31mUzWLn9EvHvbPftK+1yMGWYJzCxKuI4kzLZIhZULXdJgMspaZ7Dm8xO+GEYIYJh/uPT77Bgn7gDZVArZaYNwY4lQmDcLAghF6DjkxKg6k7nt9R/2FLutvFnM3MYzD8vMGdA5EGJ7GxYLtc6pAFsHFwYdYmP3BIPdrATxztKuZ7vvwQDTFiK67qvXvXtekFU+rSNazzvvPGYGAiLakt/6yM4/p1XWMzrISIWRlYh1MKyrYzcCCqCwBf+BRYywCHWX+z477nMtqRZmIyCK1MObHnhl1wu1yRpQQo4iUoAkSIKoRftifNEe+74YG1UgKELlKNeNxVSMMol0e77t58v/k5DEWgrE84Z/CTmmxdh7YEbrArGgEbHTbW9eBI0gC3KwXJABtHCcsot7Huz02giJCJn55A+cPHv2bGY+gLBAHZgAbvrWTXPnzjXGIBEh/T8bb1vesyqhklyJqGFFuqRC9VTqZZEAGcrpganZ6TdMud4qEoWqu9j17/+8NpZRsaQCZE/KRSmUuaTFoFCc4klKJVU6Sak4JS0k4XG5xIUiF31TNkazgaSbfm3X0qOGHNdSNcwqotpYY9EUlvctSqg0C6NFiOymwyhjIAFaVxGohKoJFLoF0y/Ih2VOYBBhdhw3lUo9+OCDB2CK8QCUT21t7erVq4cOHWrYOMrZnt9x4UuXGGbBMDdi4UyRCLkPoX0JVH6Fz4cCIjBQyv9mzq+n102LXM8bXrjxN+t+0VxXn84kmquaR6VGj8tMGJUePywxotatr3Zr4iqhkCwy6rNXMsU+v7vL39tW2LxtYN22/Ka2/I727s69HV2HNxyx4IzHHHKsavO49PXVF3X6bXGVABTEwPNEjBRZkL4PYQoORYOR6+age924BXWxocyMSLlcbvr06du2bXurAJFzAMDDGaef3tzcrI226/lPOx/s8/urnGrNAdosCBAgBKyQEMiIEQiImwiCQGS9SRYC1eV1faLlgsrZ/+eO5x7f/vi5h10wu+Hoo5pmj60aZ2XocbHT29Ptt20uLSubgsdFFnbITapUSlXVxhpHpkdPr55tbyzv5dd0LV/W+fJfNzz8u5W/vmT6ZXZ5JlTqE8Ov/dHGqxW5LIbQ+g0CwohEACiikAhdFovNkUQxhwCAOODkTO+LPQ9+uOnzgsLaVFVVXXH55dffcMNbFQAegP559tln586dq412HbfH6z1n8YV9pX5Fyu5otCtKBFBIlKfLZSnXJmti4vAgFiHIAACkyPO8KlV17wm/qnFrBCybQW3s3jI02VSVygjwlsK6NbmlG/Mr95S395nOkh7QXBZgkooEpCU6ECVVKuvU1bpDWpJjJqSOmJg9os5pAYDOge6GdB0DizADu+TesfEbi3ufqHJrGPzgrsNLKURfykXdl1QpB+OB2YIgvykoBCjiV8eHXD92QZLSmo2jnHVr106bPt33/XdKBdnZnzBhwqpVqxzHsfrngbZHvrHyOzVutRYTZv3QLjQCzEupxR362TGXntQ8L+OkRawSC3LpEmYD4+hihTFi4Q5/94r+l1/ufm5bfkO/6TLgE2IMYzFyCQgtTAMEEkoycoNARLQBT4sGgKRK1ThNk7KzZtbMGx6bWBsbUvmLirrkkhs6XVKhKyHn977U85enOn9X5iKhI8DR6za/4ygnb/o+M+L7x9ScYVhbkPv4449ftGjRW0oVOG9VAJdeconrur7vK0cBwFN7nyEhtlvTBgABqkb5cnFM1ai7j72rLlbz9L6/9HgdNn4J0rWRrQBmEMPaAhKd/t5thU07SpsLut9BN4aJGCUUpewss/0GELb+IwII2/wMAIUJGSeGsXgQMHOX3v3Prq3/7H6gLtY0PD52aHxURtVYjyhOSQYOF0MQtiCggGmItZ469DMzak766abP5XS3QzEJQQwbbQCzML7S+9QxNWcgotHGdd3TTj110aJFbykoe8vx28oVK6ZMnepr33XcHfm2c168yLC9cQkjI4vJgMfen469tyFV/cUVn9lV2OIgRZmTQXICAAgjIqEK/ERCB2MxjCtUENLJCYGCbK7lV0FAAQ1mXGgQ1MfQETAIgEgU5FqExRjxtPgiJqBMhDbWQtAQ5ogQSMBMrppzzcifv9L9zO3b/j3j1NjYMEyXCiGBiKPcb05c0BBr0UY7ylm3bt3UqVPt8t9Pd8h5S8t/3LhxY8aODX46wAudi3u83lq3ToOOdIAAoFDO659Vf8Sk2gk3rb1uW27zkPhQBkMUcQ4jdgJTYJBDmollV4kEOi2kOTDb14VCRnqQaAyQmpCwUhHBAoL1CsNQjVxKx8AqQQliaZGKNIxdSAAoCp2V/Qv/3vmr0xqu+OOeW3v8dhftJpAgohRx0On1elblXnpf/Vn2WuPGjZs2bdqyZcv23x+l/RcAAJx44ompVMpoY5fni+2LCZTNkFgkJSgVEigb3ZocLiDr+9elnKoy+x4bn43PRjP7zD4bn1mzaGFfjBZj2Gg2xrAJYlSy8acIGA4hmiBcYhNErWAEDaARsREsh5CO9bYi7C/Emoxmo4V9Nlq0z0aL0cZow4aNEaPZ+KJ9oz3jxyC7ubAaEKpxSFn7whY7QRYURhFiAQRa2b/YKlSjjeM48+bNi6brYO4AK8/j5xxvfxER9Xn9q/o3JChpoQcQsdx8BkFm7RvLbjZsjM1ngwgjolCIjtoFzyFnwS7gkikiKatmXXIQ0AdGAQXKBkMiYSghhMKI0cIVAYvSofUdCQhAbLWA3S7WM+bBHAwjgAgSgr0SD1LxRAv7RguI0aA1GwqhXBQEJAEDoDCxKb+yoHMpJ8vsA4Ate9p/T5T2M/4yxhDR7GNnR1phfW7jvlKnIpsjFKtKGUAYWMRoKRZLAuI4sYiCZWN9w3ZF4+CaZRBBACqx15Ia9cPDf/G9ybcPTbT6xnhaK3FdSHjGByDDWHEFCVCNAG1FDv8FcIqm3Kd7Bkyu3+8dMDkjdmGAgdAVDYHPICEK9iVkBgFkQM1sTUzB83wthqNsEoQwkSA4HaX2tuKmaFqOO+64qmyWmffTFO+vAACgsbGxZVhL9E2reteWtWdBMasWOdDewAwOO8v3rkbA2TXHdZd6EAhQARIzMFvgBcI0WfAQBAu68JGh5x9eNWN6zZEXt16ZM/nqWMMtU3/zn1PvGZpoKZmyAAYfZxvaWdQMBZSdFEKHAXv9vpHJwy5q/fI1o398+chvv6/+LAJVNCUAEqvNwOpLC0YF17GXAlQILiP2cW561byy9rb2byWJGZbKrDULMAsIeextLa6LpqWhoWFIUxNUcFgPggqy15oxY0Z1dbUxBpEAYHX/egTFEnIbgpyU9cM5SalV3ese3/LM/PFfasvveql3oW98l9y0m2ZjLDsx8FeDuB8ESJjai/sAxAgfVTcn49bOqj1uRHo0AIxPT90ysFU58RC2CTpFEJHPftmUUk4iRm7OHzDgX9z6xY8NvYQCPAfm1n/05Ibz/s/2727Jr0yqjIgJ7naQnMiAiKQQwGdPs3FV7PQhn3l/w8fvXfeLjnz70NpGwxJUKIigDCa0BWhLfm3A5DDGdd3Dpk7dtGkTEsF+KKK3IIDJkydb7eY4Dgtv7t/hkss8iOqHya/AU0tQcv5j1/32Y3f+aMbNK3tXFMzAvmL7vZvv21rYmgDHVeC6aCEhQDBi8rqA5D6994kLWj+ddBJJlZyannl4dpoAazZbcptJHAtMht8GDtKAzjfFmz/aev606iOTKr29sDHPAx9o+IiIaNahp0QjUhO+NO6Wm9Z9psvb46AbrHUL3DJ4nvgiHnsTs1PPHnWhi259rLk1Oe6JrY//YuWtVdlqw0JCEU6OoQcsIo7EdhS2WHdOs1ZKHXXEEX95+GE86IHYmDFjAiOE2Fnu3lNud9C1dBMMMo5CoTspCDEnlisXPvbAxReOPevmM763IbfpG8t+tDu3K5mMKQeUixJ+1jde2kkfUX/Uznzbsq6lf9v3yDnDPwEAJw89bURqlAjsLOzYVtiuMGE4gDNsaiZnCpOrpn1j4o/qY0E5akuiNaqzICRCJwiO2a926y8Y/oWbN1/rUpwlWMEigASxuALNfgmXdy3vKxa+P+uODGav+fvVC/c9lc0kEcgW7gTLi61lRxRbh6O6vfac31fl1tp7e1OB/0EQgLXpY8eOjZ5pL3X265wDrgjbQqwA7QyT8IgADiQS8VKu9LPXfvWFOVfs9HduyK8Znh1KyKjAcMDlt9vl+knfOqFxbn+57+mOJ5b1vvzBIadVxaqPrpnjoktIK/pf7/VztbFaw74l74OgZp2E7A3j/6M+1uizr4BCnxMJSUAI6bXexdroo+pPIFAiMr16TnNiTHt5lwsxCcFaK4yYgyqj3DJuKq0oSW5d+7o/bfrD6NqRrqNAgdjZ5rBQJIr4QQhVTue6/Y4qt9Ze0K7U/XSEaD8FgIgtw4aFXw97S+0l30O0GdqQ5cYWLGCwHRsUIWIimXQT8df3rTl2yNHD000MWiSgZRkRw6CNSVF6Zu0sAMnEsmcNP/drE7+rUCFgNpZ1HXd9/7pHd/01LkljmAUZgmRWThdOHPLBpsRQzb6DDiIRKoUOItkkbUd57w82/NtPN3015/cTEgvHKDEsOa7MHgPY6MEws4hm1iLMIMofVzOmOT5ibffqqnSVm1ToICqKUpUBwYyBOSjiB8GSKXV57RGLu76xPsBE8WAIwBqAbDbb2NAQYRftpU6f/YDpNphXtPRPRIVESIoorlRMCcrifa8kKdUaH14ezImjCDALodtT7r9r052ajY3vE24y42bbCm23bbj13EVnf/y5M1/ueCnP5ZLxERQLMKMxCOgcWX+MRLQGQAExYAiQgRHw8b1/7PY6ptcdm3LSQSkOQF4PFI0HoFjEMBixuUZLlFAl9oYnxgLAiu7X4o7rxJWKERII2Ogv9H8AGTBE8MgX3e13RjNWna2Ox+MR3PV2VZBNwjQ1NVkB2Gv2ev1s55ClsmpIhAQ48G0UkQgIkiLP9wDAdeOGRQhtcTswIILPHMPkfVv/sLRj6Zmjzn5f4/vqYnX3bvntz7ff0VfonVY79eMjzsvGsj3Q/VrX0q5iR1qlDQoQsIGYJLAiv/a9DTe0l/f98LDbEk6y1+95tutxRyVPbTxHobL1wCJyRtOFbYVtfX63iy4LD9bNCCgAEUi5GQAQYTfhKIdISUCqDsxfANgiAgEFzAmWPq87Ug9NTU3Nzc1btmyxU3fQIuHKa/X7AxHqEITJUfrIegrWB1QkWpRSHx53SpffuaZ3fVwl2RKfgjw9IoIwJ1VmY37Td5bf9IvUXUOTLS/seuGI5pm3TL/lmLrZUd+IjlL7z9bf/GT7k2mVMQJ5v9jj9VTiivuKe17qXLhi+GvH1B33+J4HtxW2HFM3d2r1kZo1BJ6uHFFz/Lcm3fnV1ZcWdSFgmoaqwCDHKbGq91UBPmnkyS90PaMUAQWahCUoiw0i7ih3KWgEBnQhKt1RSu0/FPEWkvKIg2/O+0VhlEjzWAkxVxTJIRARkAbTUFc/q3n6ks5X+00BQBkIAlFLzjHMlmabUMmqWO2An3+5a8kpI075zdH3zGk4jpAMG8Nas25MDPnWtO/NaTyhAIVcKf/Z0Z87aej7DRsE9NlDwBPrP4BEy3qX+Oz/fd8jCmMfHXqhQuWQ45CDSASo2R+WHPXxls+WTAlFhbFVEIspcDv9jq2FDTPqZyWTaUEmQJGQYxCxiQJ+QUglAvTZ/xfu60EVwGDlECAA+Jb3Gew6jOjNg5xPe5eEHurh6ebqZHZZ94oAsQi5HsIYUUKZ2YgAohaZlJn045k/yroZzb7dS4Qq2FGozh12nlfWdYn6S0d9OkEJRFSkYioOALPrj692apd1LfnTzt9tyW+amjry2Lq5ALA+t+rPuxfk/H5bESUgx9WfXB1r8EUHeQwBBjEigORzeW3/a8OzrbWJOp91xO0I2JASsqnZgi72h0gAVkc1s+9QTvgNGglBUMKANoSAg9qikG2IUNZ+a3IYAGzLb1fg2LUfmICQKAsVVY5FU7pywueybtY3vkNOpN8JaWd+58O7Hn5s52MKnZIpdvmd2ViakJZ2vbq7sPuM1g8PT46cmDp8Xf+qDn+vg/HZ9fOe3vv443sfXDuwfGdhe/2sxuPr3y8siFgTq6tSdTu9bXFKBNpVANBm36mttF0R1Tp1feWuOMWDcAGChIcAICMAGArQUcMhmC6VJW0HGw2tdGwTbmIQCAsx/NAbifBEAUO+NkNSjQDQXewmUcyhmCIUILQihFgyXp1bf3Td0bZmsXL2dxR2nLPovF39O1szraOyo9b2r1u0b9GoMaNY+OY1P3m9f+mEmgkTs5OOaTjhtdyrcZPMONUL9tzT1r8trtyJ6UkXTPjMjOqjRcTuJAnIYxilqW2tODOIqM5SBwBUudW6yCwEtrwnqIwKjXYoDQNgBAjdyAi/paT8ftsKW7UeSjelUhKm1sVWSQxSawIDy2JpD5JxUwAw4BUt+BxqfwmzKYMuqSd6SHJITawaJdK3gQySlJxSM/Wz4y//7ZzffnXS9bpoXupaYhXUtIbpGnhR+yIBmdNwYiZW7RndWewueaWPDj/vJzN+cfus+y4a9bmMkw2uBdLld3b47YSu4YBSygDMVgCQN3lLntDa0lvBvhpozpArZzMEViPFVbzSWB7MfIBV63v37Nm9e/fIUaPswxo3G+rEQONEQHqYGw8dUxNURQSxDAe9NuwuCJA862gQWgkZMZVNsxCQRRoTjb866hf2ma5i15BUy7L+13cX9rakhp7QeOK9m+99cd8Lnxr76e0D2/tLAw2Jxs+MueqEhnnDUsPtTzCsCRUAGNEuxBZ2PNVX7sk6tQxGAEGYw4JlFjB2CUug4oGDmv03Fc5G1HYRyDjV0Vz19fX29vbuZ1ZyfwWVLxbLnhc9rI/XBjpEMDBKwdoPOCkiEuglllwpDwAJShojFRwzDALJQCmRCLoYa+vf1ev1EdGrXcsuW3TVZc9fWTIlBGBmFjZsNOv6RP1hQyZv693xSvurAHBYdsrI+Kh1hXV7Snv+vPfhnlzvKfUfPn/ERXb2YbBwFQTEVbEdhW0LdtydgIwRjrIIdrsZAMMcwyQAFI1nM/92nYXFICgVZMXgeaBqtzZadl3d3V1dXQdNBdmwXkQ6Ozuj7xiWbIqjK8wRoUOCIhMYRCcYGUAY+8r9AFDtVhvgaFmx3fvR9gdhERKV0/nfb7//eyt/fMEzlz688689fl/obQFakEcEEKZnpvmefqXrVQCoiVfPGTan3/T/eM2PVvQsH1k79uLRnwKBDbn1v9n2fz63+NLXe5YCgg2Gl/cuu27F53PeAEb6x9h61oDta0Sq3FoA6CvmbHJJQofHMBhmDWxATMRcZ3Eh3hgfJLz09/VFk3ZwjLAlxK1cuXLOnDn2maZEQ8pJ+dqE/V/CtCIM8oIERBgc5ezK7wWA4dkWv90IIYcmL+AWDCYIhUFSKv2LDb8pc3lYqumGSV++YPQ5CZVg4cGqRiQAmFJ1eCqWXZFfU9DFlJM8sWnug20PvrTnpRIUTh152pKeJQ9suX9537I+0+0gnemdY/O0a/pWXLPss4QqhnFfTKA+AnTNOhSohYcmh4FAV7EHRQVu3qADFATwIf0ADXJcpRot40gAAFauXGlB+6gZ6sFxQ/ft2xfhG0OTjbWx6l16XwzigzVIVm+GYL0EW97d0bdLWMakR2s2AYE/SgjbhhpBMzjb+Q2IaWbN9F/Nub0mVh2WB2GlOwAAk2smDc8O29i9eX3vhpkN06dlprU4wzqhMwvVL+x88U/bHyCACalxZ9affdqIM6bUTDNiiQQIqByMa2DkqPNrUCYexC4Mo1NjB8r5zkK3SrpagKIKwsFaw5Akiuixrks01MXqozvs6el5R7ihGzdutPqUhZNOcmRm+NaBXQknoWWQ1/TGwkVhEcdx23NdO3t3z6id4pLLJlxyEJRpDzYdCOi6oNDd3LutbWBXVW02chwtY46QEJCFGxL1E9LjNnZueqVz6YyGaVVuVWOyaWf/nqKUM5L6SPNHPzT8Q0fXHl3lVgXGUEBQukqdZb8cjyVClnxE80EM61zjKjkxe9jm3i39Xq4+VWMhIKqsbkMBth6DAGDJeM3x4QmViPLAa9etO8huqHVsly9f7vu+Uso6CVOqxms2NoIKWW4hcQ0GQSFFTs4vvrzntWl1h9U5NR579hNR3ZLNtQoggyVXCAENmPzXXvuuDuly9i2KlP0iq82n1U4Rwpd7liHgqt7Vy7tWUtm5bOwVC953/0+O+MkHhnygyq0yrC3h1+YQX+h8vsKchhGYCLMYFhAss98UGzYkPnRZx2u+aCIFQNH7LfkldJot2Rh8o8dlJ9q7Ukr5vr/s1Vf3n5j1FrCgnTt39vX1RqT/I+qmUEAoC2mTQS+CCB+CMMbFf2xfFKf4pJoJBS6hYEjdCVz9YO8LMgIDGDZZJ7usc/lt63+pkIwYRYqQNvVt8cWP1NGUuilJN7W8c2V/eeChXY+2+10zGmbOn3DliFRrQDFiY7sfaNEOOSt7Vzy59/GUk/FN0IEsFAEE1d5AJVOeUjMdABbveVkph4PNgzbaqihitTdskzk0pfrwKFfY3dXV1tZ28BMyRNTT0/PqK69G8z2tdnJtvFpDQFIXeVMldoAyiHA6lnyu7WVm/vCID2owgUYNgMWwPJihgv+NPpvaeO1ta3/5zO7nXHJX9ay99uUbTnj0lP9ceTuE9aOHVU1sjDfm9MC9m//wzx0L45L4xLjzBMQ3PiEpJCs2QnLJXd236sblXzHGiAALBzFXhAkGyBooUqcOO73gFV/rXJF0k8HuCXxNBKGomNk6oz6bbKx6UnZy9NtXr1nT3dOzny7QW2bGvbxkSYQztKabJ1aPKbEX6GgM604re5sDCkAqntrUu+3F7a+c3vrBhli9zzrMxw7WW1t2kE2mSYg7Kna+9foPr1/ynXOeuuQ3G/4wLDNsRuM0i0yIyNBU05jsSNF896bf7y3vm1o3ZW7DCSBgESQEHPAHOkodK3pW3LLu5itfuaKz2OVg3BYzcTCHQS2qpbSWTLk1OWpmzZFPbvvH7vy+mIpHtcgsgz653S4MgkAlUx5bNb451WzjaQB4/vnnrd94kKEIO1WPP/641loppVkj4olNR5XZA8TAWbb4AVZuAwAEJDLCv1z2+yonc2rL+3P+AIEDQBISs4TDrjUCwiHYKxKnRGeh57db70+76X+bevXfTv7TyS0ngQAhGTEIMLlqYhl9VFBg75wRH48p14ix1zBgrlx61cef//gVL152z6bfsGGX4jrg8L0htgocSlAFXTy9+aMEdN/aPznkCIEgMCNz2AZTMKwID/queOwfWz8bAY2wba5oBbD/hUr7K4DIDre1tUVAx/ub5sQpxsyDfcQwqGMImwwLEDJIdbLqb5uf3dW758pJl6TclBEdoigBmBEoARuPcchWE3HJTal0a/WIr8/4clO60aZWojGzYRqRKpXLI5MjTht+smZtHTKFasGW+5e1v+axVk6s2q0BIR10BcGIKmoYbeQlgGX2GhKNZ7V+fNW+tYt3L8kmMkEfg8BHiByLqNQQNHNcpeY0HBfQg4i2bt26aNGig09NtCJVSpVKpccee8wyLUVkeu3kKdXj834RIeKjBBinRN3HkIAgHo/3eP0/fvHno7Mjzmo9vcfrIxzUp2z9HIYAquPIPqNmjlNiafvyaxbdENazSxSOTMyOy2I2Zwqnjji5Ll7rkGPr6+/b+qebV/8sS1XIihl8w0FRakiwDdxJASNoyyv7/dx5Iy6ocqtuWXK7J9pxVJAIA7H2wuaEQwwYSaigi5OrJ0+ummTNMQA89dRTxWLxLRUMv+V8wGOPPXb11VcTkWbjKuf0lnkvdSzPuCkOyxfe2BoFkRAdMsbUZmrvfv2PVx118Venf/6J3f/M+XkH3Cg9aRE3qICzo96IWkyVW/XA9r80puu+Nv3fDRtbmA8Aw1MtdYnasld+csczZa80tmZMd6lr0d7Fq3JrMrGUAGhjQup71FEXISoltw23gPJ+YUJ24kWjLlmyc9lj25+urapmEAUkYSPwCoxRbAEEEpXYO6lxnkLSxielQOSpJ5/cf1LiAZap7t2798ILL6ytrRVhImpJNf5x+2NamIBwsMA8bLVqu66iAIsj1Fvs29a149NHXNAUH/Lg9r+nnKRNi0NYL49AiPKGwkqbbkPJuOmFexbn/fy8luMB0IgRkbiTeHrvP9tyuzytl3a9/uy+hUs6lnaVezJuOur6EDFKQptvAQjhyFYhlXTxhzN+NDIz8jOPf2FfuT2dTqMDtlVmWPgxGAlberZmk41nvzbluqybYRGl1I4dO6699lpf67dUqfoW4gCrhXK53B/+8Ad7K0bMyMzwU4edmPMGCDAsVKqorrXlJoCkFLtQX9Xwl/XP3P3KgrNGn/qpsed0lnpc5Vp8MeodwAG8iiwkYFm0ICK+1jVO7Z3r7/nyq9/0uOyQo0ghwIBfICbHcard6lqntjZWk4ylDISOvnWoKtKHAbEnas0l1F3uuWri1cc0HnPLS3e+vG9ZbaZGUEipKBcPg5T1gJlLQgO6MLfxxObkUMPGvuFPDz5YeIv65y3vAOve7t2797LLLrOdA4moKVH/xx2PKXRtYWplGAxR0QwgALIRh5ynNiw8ffy8CyZ+7NXOFWt7NmdjKcMMtmlNRSOVqDB6kI2LknLSL+9b+nLHq8NTzYh4z6b7/7b9qZSbNIaDrkRWGfNgR0UWkcoKvMFOE6BQDZjCBxpP+sb0ry1qWzL/6eur01kVJ3IVOYRRP8ywBWmUBLeXuWnGjU2JRmZWpHS5fOXnPtfe0UH7HQEcYI2Y5Xzdf999555/vtYaiRTR+QuveXznizWxrAET7PmAFRs2mDTCnuiyD7709fZNrhn13GcfYJTznrnqte7VtfEaj3XQelIEo1q5COpGWzYtAuCQyus8AWTcTF7nU06iosWuVDSRk4rmr1EBGIe0DQACEsr7Aw/Mu6+BGufd+9Fu7quqylCcVAxJ2RRM2HJaIt2DDqk+v//k5pPuOOZmFmbDjuM89MADZ59zzgG08XvLvSLsj7v1ttusMCwR8drJn3JUVCMpIfEbB3vhEYICcpQQVGerVnRuOP8PV2ad9H0n3TardmpnqdshZVvXh7BwQHMJelnZ2gqbM2FOq3TCSXqsU07a1gxx0Hsl+HhQeRD2thGhkI5HLIOJIAYh5Wbd7PqujTu9PZl0WlSg+oPSQAxgn5DzYW9AHHKvmPDpAB8kAoA777rrrZrfAxSALZV5acnLixYtIiJkNMzHNM44e8QHe71+2zsg6t0c1DDafUaICskhrbi+uv7v2144d8EVVU7moVN+edqwk9pLXShIUSefCHIJWutZB9J21QAtthMgamabxWVbIyYRQUbCcLcSbgKpQACtFfa111fO1SZrUukEu4JO0MwSglw3CAz2kwJAAtXj9Z0+7EPTa6cYNshIRIsWLXr22WeJ6AD6KB5Iuxoi0r7+wQ9+EOl4Afnq4Z+riWe0aAwbGA521452BCEqUq7DSobUNj68/ukz7r247BV/d9J/XnfY5/LlQsGUHHIDz8cqlIjlUtFty8ZQhoXFZqYqJjcomEIQBIO2jcog8MdBEZUEIbsqG72j0Da6ZlTWzYoYUhScXVDZjS4kYFmQqiZee82kKyJrxczf/va3jTEH1rPpQBo22b4s69evP2LmEZMmT2LDAlCfqBGAx3YuzDrpIA2Pb+xKBoP6GBEZOBtPr27f9LfVTx89bNp5kz5y9JDpK3rWbs3tipHroBMxi4KETUh6GvRIorjBdhoYrHgfZBm9gViBYe40yKYgAZVMudqt+tDwDyze98rW4o5ULMkYccsqcwAIAIpUb7nvK4fPn9d8gmEGBsdRDzzwpx/84AcH3Ej3AHvGWWuzbv3KSy75lFIOITLIkfVTntv38raB3UkV56hqGipzuigVZdosnHJTu3Ltv1/6UNqNn3f4Rz414RxiWNW7ob3c7ZDjkmO1sOX7htJEqQwVQmXHb+rHbvEdVNYsKXIh7H0VNpuz/bKoo9x10djzauM1D277ayqWEgxtSeDGBi1gHKQ+nTum4YjvzrxRQGyXXt8rX3LhJ/d1dOBbdH7ergBsTLB7976Ghvo5c+YYYxDBVe702on3bXs0CqCw0nAHrc/DfB4CILKYuBM3wH9e8+TL25dOHTLx7AmnXTD2wyC4tb9tb6lDs3HQcSzhPdLIg/6tDUuBoWJHIBIQAhkw/f6A7/sx5fbrAQddRSoQnwSsSBdje0v7hqdbPjrytOfbX2or7U44iUr3N6oB12wcpX5x7M1Dko02S6CU+slPfvK7++57O32k327j1qVLl5555pn19fUWD21JN2Wc1CNtz2QtJR+jbOsbD74geyhAQOonolQ8vWrfxt+99tCevr3HtMz42NgPXjzxrObkkL5i/95SR5/OadYiSEA2K4n2/FWM9hTa5w1wmf28LhT9YsZJHd989NdnXPv5wz7jGX9TfluP10ekHHSwgvaFQGt61p8/+szDayc9sP1RBx0J4+dBHgCqbq/vOzOue3/zXMMGBYlo25YtF118cdnz3k7j1rcrgIGBgU2bNn3yk59kZkIywsc0Tt/Ut+2VjpVVsYyxVJWw+6PV4EQVp2EEkrBpg6QgPr91yb3LHtjWtWNi3ehTR8+7aOKZZ405ZWxmhMNU9Es5KeT8fN4vFEy5qMtFXS6YcsGUCqaQN0UftAvOyPSw9w8/bv7hl373qOsuHHPWuKrRDjtnjPrgWaNOS1B8V2Hv7txej32lHIccAIyhu3Ngdwm9T4w5u7vU81LH0hSljDW6hAjokttR6v7E6I99Zep8W0VireBFF1+8cuVKi0If8By+3e7pdvfdfvvtV111ldbaHlGV8/OnP3X56r7NVW7aY40BzgMRoQAEmNmy1EWDMIsvog1rJoPlspcr9GWc1HGts84+/NTTJpw0rL7FfnrLQNuG7i3bBnbuLXb2lHMe+4iYUPG6eLYlPWRc1cgJNWOGJoKCvdd3rnpw9eOPrHq8p9h3wYyPXnn0xWOGjBLgv25/6tG2p17tXb5voF1EYuTEYvF+v//vJ92fcVMnP3FeQiWNsD0dzlVub6n/yIap9514Z0LFAcBGXrffdtvn589/+03s364AbCmA67pLliyZNm2a0QYIFKkt/TtOe/byrmJ/AmIGODB8FuWhwdAyYJWGHURZM2sDGhSjr/1cccCU/KpYdlrLxBPHHHPssJlTGieNrBuO7n/tPReKhY1dW5fuXvnijldf2r5sU9d2T8oxJ+GiypcHahLVJ489/tJZ5542+QNAUOTSwr0vPdv2wor+NTuKu/x8+ZEP3UtI73/svEw8bYRtJ+a8LgzLDnlo7q9aUkONMLAopZYsXnzivHm+77+pbuW/QQDRJjjiiFnPPPN0VVWVRWIcUq93r/nIU1eVjJdQcS0m9F44KuBg20vRcpVtCbrtB+CLGANaUFBYfN8reCXjlcFQNpZuSNc2pOrqktUZJ5VwYoJQ0OW+Uq6j0N1Z6O4p9pWlDIRxJ5F0446j7BwpUr72+ws5AhjfMGreyGM/etgpJ46cnUgmAGDAz8dVzCX3qmdvfGjn49WpKs2+ApU3xZp49sGTfjGpepxV/UjY3d19wvHHrz1IZ7wdnBM0LAvs3HPPvf/+++35JQzskPPi3qXnP/elMvsJjGs2ArY/hvVoUDBKnlV0WmFmzRC2kGRmMICMyLbcV/u+r402xp4ObzcUEqLrKJccx3UVKiCxJ2pEgLL9EhIU5kKplC/lHaTm7JAZrYfNappy2NCJoOiRLU88074onUgysUOqoEsZN7ngfbfNrJ+q2UTUoNNOO+2JJ554D52gUSmDq6688vY77tBa23OrHHIWt792/rNfynmFtJP0QYfBgc3CBN2zbCeVoIu/WBiBAzAh6OoQdK1BA+F5e4NdtyA4LjIs3bU5CIVkPaOIgRH2bwcWYhQWj/2SX9LsU0KBomQyUVtVLUpcx8npfF286g/vu3VG3eGatQJlvbXLL7/8l7/85X7SDt9xL+hfw+MlS5a0NLccdfRRxhhFyogZmRk2b+jRT+x8vr3ck3FSRsI2IgjBEYWDnFK0Z+kQIRISISpCRaTsOcIYlCo5RI5CB0EBOgAKwEFwEV1CR1FMqRiRa9+p0CFSBA6SIutx2SsAIbqkHJWMJ9OpTCqeziTSyUSSlTiu2+31j862Lph325TaSZo1QeD2XH311XfddddBnH046OeIKaUe/eujra2ts2bN0lo75BgxLemmM0bMfalj+Yb+HVk3XVFKE7a4itpNkD1hytJ5MChMQ0RbdewodAgVkf1X0eBDF9Ehsv8pQkJQiAoDN5eCbi1AaK9sr4CKRGGAgDqACpXjdJa6j2s+4r73/Wx0tlWzUaDs75o/f/7tt99+cGcf3omT9BDxz3/+86hRo2bNmmV5tUa4LlFz7ugP7Sm2v9SxIq5iUQ/VAKmzncPewMAcPOUrQOQVYXBUD4Ki4MCeYFEjKhXsFdsWjYDs4Z7hgUtIFIgh+pSDSEQKUBESOq7jo+nTuc9OOveXx/9HTbzasCFB25r8m9/85o9//GPHcQ76yarvyFmSVgYiMm/ePHtwDIPEnfhHRpzUnKxfuOfVPm8grRLBxEeQC1XOfsifewPeE57JSWFjPsJoUds/BmnLFKZGCQcPeEMJNpYaPFqVSLnK7dW5TDz5k9k3fGX6FQqVxTeUoxDxsssuu+WWW96hc23fKQEg4j//+c9dO3d+5CMfISI2YtMXsxqnnDLsuE257at7Nyt04uQGGcM3QkeIg8haZGYhbLUXHR8ZEr8wOjwP0NYPhO2IbbN12zYRB899gzBv4SinzH6vzn1w+PH3zvvxvJZjLevCEvz7+/uvuOKKu++++51Y+wfZC/pXGdiyjlNPPfXXv/710KFDLbPauqcA8Mt1f/zpqnt25PdUORmHlLbFYwBRC9bgDJEKSkgAdwaJN0IchLmDk1Sjxo3RUQUSMFACQlFI7AdAheSz7vNzYzPDvjz9sovGnwkAkcl1HGfzpk0XX3KJPTfv4Or9d0MAlTHaqFGj7rnnnhNPPDGodcWgnefeQsd/rr73dxv/2uX3ZZ1MDB0DLCAkFWsfpIKWM/jCYIsI2751MBsiEXlrEIOCCvkhKiBf/H4/35iovWTCx+YfdlFDos7WrVq1AwAPP/zwlVdeuW/fvnd09uGdO9A5mjzHcbq7uxcsWEBERx99dCwWY8MWiK6KZT8wbM6HR7xPhDf0b+8s9xJgjBzb7SdKgwUNm4NTDyvPvsI3WWwRGCznj/KI9nlERAWARVPq83K1yerPTDz71mO/fuaoD6acpGZtXQHHcXL9/V//+tevueaafD7/f/2Z8pXZGwA4/vjjf/azn82cORMAKgNmANiaa/v9pr89vOMfG/u2GeGkiseVC8HJMBx1uY9SCxKBrFL5OyTogQaDoiNEFimxV9All9TkmjHnjjnl/LGnt6abrc6xgIfjOgCwcOHCz1999cpVq2zn1XfoGPN3WwCVJiGRSFx+2WVf/8Y3GhoarBjsmrVVwQVd+ueeJQ9vf+aFfUt35vf5RsdULE6uAkXBQU0YVhQMsiCjA8ytJ2svyMKe8cvslY0XI6c10zx36JFnjvrA3OajLKgZTL2I4zgAsGvnzpu+/e1f//rX9ny8d3rhv9sCeNNWaG1t/fcvfelzV14Zi8WsGAKfJGwO0V3qfbljxcJ9S5e0r9zYu73b6/fERyCFyiFS1suHCkIQiAE2wkaMARaRmHLqY9UTa0Yd2TD1fc1HHd0wtTqetW/1jbZQlFX3XV1dd9999y0337x7z57Km/wfKAC7FSL6xsyZM6/94hfPPe88219KGxNURCI6YZk8CLTl96zr27qud+vG3u1thb0d5Z6+8kDRL3nGt2qIkGLKTTnxmlhVU6q+NT10XNWIybVjJ2RHtqQHy3c1a0tTUahs3qKzs/Puu+++4447tm3bFrkM7/aEwH/HIELbZRMAZsyY8YlPfOKC888f3toazJTWERnRIfUmuocI53WpqEtl49kkuyKKUSzlJNJO8k0/iIWNZQ5ZTkxYuLJ2zZp77r33vvvu27Fjh536oGzsf9Ww53/av+vr6q688spnnnmmr69PwsHMvu97vuf5nqc9T/va6KBX3n81mFkb7Wm/7Htlr+x5XpQzsWPfvn3333/fmWeemUgkIkd5/xtr/M/ZAW8Sg+1NbR+OHzfuwx/58HHHHX/sscc2Nze/6c3GmOgg4qg5VMXB6ICAb6rP8jyvra3tlSVLHnvssaefeXrPnr3R1L+pB8//UgFUuknGmEgPNDY2Tpky5cQTjz9s8mHDW0eOHz+2prrGjcX+fy/llb2Ozo61a9euX7d648bNL7y4aOPGjf39/ZXyfu8oHHxv6iVmftPaHD58+JAhQ1paWrLZ7OzZs22toF3FRmtAHBgYeOWVV5h59+7dO3fubG9v/9d99h5U9O85AbzJX7KzdgCKovLj705I9T9NAP+6M+D/k/8dkQMjkwuHxqFxaBwah8ahcWgcGofGoXFoHBqHxqFxaBwah8Ybxv8L4vbgoY0Dl3AAAAAASUVORK5CYII=" alt="ChatMart" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+      ChatMart <span style="color:var(--ink-mute);font-weight:500;font-size:13px;margin-left:4px;">Admin</span>
+    </div>
+    <div class="topbar-center">
+      <input class="search" placeholder="Cari pesanan, pelanggan, produk…" type="search">
+    </div>
+    <div class="topbar-right">
+      <div class="wa-status">
+        <span class="wa-dot"></span> WhatsApp Online
+      </div>
+      <div class="ai-status">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h8l-1 8 11-13h-8l1-7z"/></svg>
+        AI Aktif
+      </div>
+      <div class="icon-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+      <div class="avatar">A</div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="nav-section">Utama</div>
+    <div class="nav-item active" onclick="showView('orders',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h11"/></svg>
+      Pesanan
+      <span class="nav-badge">8</span>
+    </div>
+    <div class="nav-item" onclick="showView('chat',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Chat WA
+      <span class="nav-badge red">3</span>
+    </div>
+    <div class="nav-item" onclick="showView('products',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1"/></svg>
+      Produk
+    </div>
+    <div class="nav-item" onclick="showView('analytics',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Analitik
+    </div>
+    <div class="nav-section">Pengaturan</div>
+    <div class="nav-item" onclick="showView('settings',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Pengaturan AI & WA
+    </div>
+    <div class="sidebar-bottom">
+      <div class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Keluar
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ═══ ORDERS VIEW ═══ -->
+    <div id="view-orders" class="view active">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Pesanan Masuk Hari Ini</div>
+          <div class="stat-num">24</div>
+          <div class="stat-sub"><span class="up">↑ 8%</span> vs kemarin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Perlu Diproses</div>
+          <div class="stat-num" style="color:var(--amber)">8</div>
+          <div class="stat-sub" style="color:var(--amber)">● Perlu aksi sekarang</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Revenue Hari Ini</div>
+          <div class="stat-num">2.4jt</div>
+          <div class="stat-sub"><span class="up">↑ 12%</span> vs kemarin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pesanan Selesai</div>
+          <div class="stat-num">16</div>
+          <div class="stat-sub"><span style="color:var(--green)">✓</span> 67% completion rate</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Manajemen Pesanan</h2>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="toast('Export berhasil diunduh')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="toast('Pesanan manual ditambahkan')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah Pesanan
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterOrders('semua',this)">Semua (24)</button>
+        <button class="filter-btn" onclick="filterOrders('new',this)">Baru (8)</button>
+        <button class="filter-btn" onclick="filterOrders('processing',this)">Diproses (5)</button>
+        <button class="filter-btn" onclick="filterOrders('sent',this)">Dikirim (5)</button>
+        <button class="filter-btn" onclick="filterOrders('done',this)">Selesai (4)</button>
+        <button class="filter-btn" onclick="filterOrders('cancel',this)">Dibatalkan (2)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Pesanan</th>
+              <th>Pelanggan</th>
+              <th>Produk</th>
+              <th>Total</th>
+              <th>Pembayaran</th>
+              <th>Status</th>
+              <th>Waktu</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="orderTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ CHAT VIEW ═══ -->
+    <div id="view-chat" class="view">
+      <div class="section-head" style="margin-bottom:14px;">
+        <h2>Chat WhatsApp</h2>
+        <div style="font-size:13px;color:var(--ink-soft);">AI membalas otomatis saat toggle ON</div>
+      </div>
+      <div class="chat-layout">
+        <div class="chat-list">
+          <div class="chat-list-header">Percakapan</div>
+          <div id="chatList"></div>
+        </div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar" id="chatAvatar">S</div>
+            <div class="chat-info">
+              <div class="name" id="chatName">Siti Rahayu</div>
+              <div class="num" id="chatNum">+62 812-3456-7890</div>
+            </div>
+            <div class="chat-ai-toggle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h8l-1 8 11-13h-8l1-7z"/></svg>
+              AI Auto-Reply
+              <div class="toggle on" id="aiToggle" onclick="toggleAI()"></div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="chat-input-area">
+            <textarea class="chat-input" rows="1" placeholder="Ketik pesan…" id="chatInputField"></textarea>
+            <button class="btn btn-ghost btn-sm" onclick="sendAIReply()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h8l-1 8 11-13h-8l1-7z"/></svg>
+              AI Reply
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="sendManualMsg()">Kirim</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PRODUCTS VIEW ═══ -->
+    <div id="view-products" class="view">
+      <div class="section-head">
+        <h2>Manajemen Produk</h2>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm">Import Harga Pasar</button>
+          <button class="btn btn-primary btn-sm" onclick="toast('Form tambah produk dibuka')">+ Tambah Produk</button>
+        </div>
+      </div>
+      <div class="filter-row" style="margin-bottom:16px;">
+        <button class="filter-btn active">Semua</button>
+        <button class="filter-btn">Sayur</button>
+        <button class="filter-btn">Buah</button>
+        <button class="filter-btn">Bumbu</button>
+        <button class="filter-btn">Sembako</button>
+      </div>
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+
+    <!-- ═══ ANALYTICS VIEW ═══ -->
+    <div id="view-analytics" class="view">
+      <div class="section-head"><h2>Analitik & Laporan</h2></div>
+      <div class="stats" style="margin-bottom:14px;">
+        <div class="stat-card">
+          <div class="stat-label">Total Revenue Minggu Ini</div>
+          <div class="stat-num">14.2jt</div>
+          <div class="stat-sub"><span class="up">↑ 23%</span> vs minggu lalu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Pesanan</div>
+          <div class="stat-num">136</div>
+          <div class="stat-sub"><span class="up">↑ 15%</span> vs minggu lalu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Rata-rata Nilai Pesanan</div>
+          <div class="stat-num">104rb</div>
+          <div class="stat-sub"><span class="up">↑ 6%</span> vs minggu lalu</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">AI Auto-Resolved</div>
+          <div class="stat-num">87%</div>
+          <div class="stat-sub" style="color:var(--green)">Tanpa intervensi admin</div>
+        </div>
+      </div>
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h3>Pesanan per Hari (7 Hari)</h3>
+          <div class="bar-chart" id="barChart"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Produk Terlaris</h3>
+          <div class="top-items" id="topItems"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SETTINGS VIEW ═══ -->
+    <div id="view-settings" class="view">
+      <div class="section-head"><h2>Pengaturan AI & WhatsApp</h2></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="chart-card">
+          <h3 style="margin-bottom:16px;">Koneksi WhatsApp (Fonnte)</h3>
+          <div class="info-row"><span class="lbl">Status</span><span class="badge sent">Terhubung</span></div>
+          <div class="info-row"><span class="lbl">Nomor</span><span class="val">+62 895-2940-9476</span></div>
+          <div class="info-row"><span class="lbl">Pesan Terkirim Hari Ini</span><span class="val" style="font-family:var(--mono)">47</span></div>
+          <div class="info-row"><span class="lbl">Webhook URL</span><span style="font-family:var(--mono);font-size:11px;color:var(--ink-soft)">chatmart.id/api/webhook</span></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="toast('Tes webhook berhasil!')">Tes Koneksi</button>
+        </div>
+        <div class="chart-card">
+          <h3 style="margin-bottom:16px;">AI Engine (Claude API)</h3>
+          <div class="info-row"><span class="lbl">Status</span><span class="badge sent">Aktif</span></div>
+          <div class="info-row"><span class="lbl">Model</span><span class="val" style="font-family:var(--mono)">claude-sonnet-4-6</span></div>
+          <div class="info-row"><span class="lbl">Pesan Diproses Hari Ini</span><span class="val" style="font-family:var(--mono)">124</span></div>
+          <div class="info-row"><span class="lbl">Auto-Reply</span><span class="badge sent">ON</span></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="toast('Prompt AI disimpan!')">Edit Prompt AI</button>
+        </div>
+        <div class="chart-card">
+          <h3 style="margin-bottom:16px;">Prompt AI Aktif</h3>
+          <div style="background:var(--panel2);border:1px solid var(--border2);border-radius:8px;padding:12px;font-size:12.5px;color:var(--ink-soft);font-family:var(--mono);line-height:1.7;">
+Kamu adalah asisten belanja ChatMart. Saat pelanggan mengirim daftar belanja, hitung harga otomatis dari katalog, buat nota digital, dan kirimkan ringkasan pesanan. Selalu sapa dengan ramah, konfirmasi alamat pengiriman, dan tawarkan opsi pembayaran QRIS/transfer/COD.
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="toast('Prompt AI diperbarui!')">Simpan Perubahan</button>
+        </div>
+        <div class="chart-card">
+          <h3 style="margin-bottom:16px;">Template Pesan Otomatis</h3>
+          <div class="info-row"><span class="lbl">Sambutan</span><span class="badge sent">Aktif</span></div>
+          <div class="info-row"><span class="lbl">Nota Pesanan</span><span class="badge sent">Aktif</span></div>
+          <div class="info-row"><span class="lbl">Konfirmasi Bayar</span><span class="badge sent">Aktif</span></div>
+          <div class="info-row"><span class="lbl">Update Pengiriman</span><span class="badge sent">Aktif</span></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="toast('Template dibuka untuk diedit')">Edit Template</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ORDER DETAIL PANEL -->
+<div class="panel-overlay" id="orderPanel">
+  <div class="order-panel">
+    <div class="panel-header">
+      <div>
+        <h3 id="panelTitle">Detail Pesanan</h3>
+        <div class="order-id" id="panelId" style="margin-top:3px;"></div>
+      </div>
+      <button class="panel-close" onclick="closePanel()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-section">
+        <h4>Info Pelanggan</h4>
+        <div id="panelCustomer"></div>
+      </div>
+      <div class="panel-section">
+        <h4>Nota Belanja (AI Generated)</h4>
+        <div id="panelNota"></div>
+      </div>
+      <div class="panel-section">
+        <h4>Kirim Pesan WhatsApp</h4>
+        <div class="wa-msg-box" id="panelWAMsg"></div>
+      </div>
+    </div>
+    <div class="panel-actions" id="panelActions"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="tick">✓</span>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+// ─── DATA ───
+const orders = [
+  {id:'#CM-0891',customer:'Siti Rahayu',phone:'0812-3456-7890',items:[{name:'Tomat 1kg',price:8000},{name:'Wortel 0.5kg',price:6000},{name:'Bayam 2 ikat',price:10000},{name:'Beras 2kg',price:28000}],total:52000,pay:'Transfer',status:'new',time:'09.41'},
+  {id:'#CM-0892',customer:'Budi Santoso',phone:'0858-7654-3210',items:[{name:'Cabai Merah 0.3kg',price:7500},{name:'Bawang Merah 0.5kg',price:15000},{name:'Telur 1kg',price:28000}],total:50500,pay:'QRIS',status:'processing',time:'09.48'},
+  {id:'#CM-0893',customer:'Dewi Lestari',phone:'0821-1234-5678',items:[{name:'Minyak Goreng 1L',price:18000},{name:'Beras 3kg',price:42000},{name:'Gula 1kg',price:14000}],total:74000,pay:'COD',status:'new',time:'10.02'},
+  {id:'#CM-0894',customer:'Agus Prasetyo',phone:'0877-9876-5432',items:[{name:'Pisang 1 sisir',price:15000},{name:'Jeruk 1kg',price:18000},{name:'Apel 0.5kg',price:16000}],total:49000,pay:'QRIS',status:'sent',time:'10.15'},
+  {id:'#CM-0895',customer:'Rina Marlina',phone:'0813-5678-9012',items:[{name:'Jahe 0.5kg',price:14000},{name:'Kunyit 0.3kg',price:9000},{name:'Bawang Putih 0.5kg',price:17500}],total:40500,pay:'Transfer',status:'done',time:'10.22'},
+  {id:'#CM-0896',customer:'Hendra Wijaya',phone:'0856-2345-6789',items:[{name:'Sayur Sop 1 pak',price:12000},{name:'Wortel 1kg',price:12000},{name:'Kentang 1kg',price:16000},{name:'Tomat 0.5kg',price:4000}],total:44000,pay:'COD',status:'processing',time:'10.35'},
+  {id:'#CM-0897',customer:'Wulandari',phone:'0819-8765-4321',items:[{name:'Kangkung 2 ikat',price:8000},{name:'Tahu 5 pcs',price:10000},{name:'Tempe 3 pcs',price:9000}],total:27000,pay:'QRIS',status:'new',time:'10.41'},
+  {id:'#CM-0898',customer:'Faisal Rahman',phone:'0852-3456-7890',items:[{name:'Daging Ayam 1kg',price:35000},{name:'Bumbu Ayam Goreng',price:5000},{name:'Minyak Goreng 1L',price:18000}],total:58000,pay:'Transfer',status:'cancel',time:'10.55'},
+];
+
+const chats = [
+  {name:'Siti Rahayu',phone:'+62 812-3456-7890',preview:'Tolong belanjakan ya 🛒',time:'09.41',unread:1,msgs:[
+    {dir:'in',text:'Halo ChatMart! Tolong belanjakan ya 🛒\nTomat 1kg\nWortel 0.5kg\nBayam 2 ikat\nBeras 2kg',time:'09.41'},
+    {dir:'ai',text:'Baik! Ini nota belanjamu 🧾\n\nTomat 1kg — Rp 8.000\nWortel 0.5kg — Rp 6.000\nBayam 2 ikat — Rp 10.000\nBeras 2kg — Rp 28.000\n\nTotal: Rp 52.000\n\nMau bayar QRIS, transfer, atau COD?',time:'09.42'},
+    {dir:'in',text:'Transfer aja ya, ke rekening mana?',time:'09.43'},
+  ]},
+  {name:'Budi Santoso',phone:'+62 858-7654-3210',preview:'Sudah transfer ya min',time:'09.50',unread:0,msgs:[
+    {dir:'in',text:'Halo min, saya mau pesan\nCabai Merah 0.3kg\nBawang Merah 0.5kg\nTelur 1kg',time:'09.45'},
+    {dir:'ai',text:'Siap Pak Budi! Notanya:\n\nCabai Merah 0.3kg — Rp 7.500\nBawang Merah 0.5kg — Rp 15.000\nTelur 1kg — Rp 28.000\n\nTotal: Rp 50.500\n\nPilih pembayaran: QRIS / Transfer / COD?',time:'09.46'},
+    {dir:'in',text:'QRIS dong',time:'09.48'},
+    {dir:'out',text:'Ini QRIS-nya kak, setelah bayar konfirmasi ya 🙏',time:'09.48'},
+    {dir:'in',text:'Sudah transfer ya min ✅',time:'09.50'},
+  ]},
+  {name:'Dewi Lestari',phone:'+62 821-1234-5678',preview:'Pakai COD ya',time:'10.05',unread:2,msgs:[
+    {dir:'in',text:'Min mau belanja:\nMinyak Goreng 1L\nBeras 3kg\nGula 1kg',time:'10.02'},
+    {dir:'ai',text:'Halo Kak Dewi!\n\nMinyak Goreng 1L — Rp 18.000\nBeras 3kg — Rp 42.000\nGula 1kg — Rp 14.000\n\nTotal: Rp 74.000\n\nPilih pembayaran ya kak 😊',time:'10.03'},
+    {dir:'in',text:'Pakai COD ya',time:'10.05'},
+    {dir:'in',text:'Alamatnya Jl. Mawar No.12 ya',time:'10.05'},
+  ]},
+];
+
+const products = [
+  {icon:'🍅',name:'Tomat',cat:'Sayur',price:8000,unit:'kg',stock:45,stockStatus:'ok'},
+  {icon:'🥕',name:'Wortel',cat:'Sayur',price:12000,unit:'kg',stock:30,stockStatus:'ok'},
+  {icon:'🌶️',name:'Cabai Merah',cat:'Bumbu',price:25000,unit:'kg',stock:8,stockStatus:'low'},
+  {icon:'🥬',name:'Bayam',cat:'Sayur',price:5000,unit:'ikat',stock:20,stockStatus:'ok'},
+  {icon:'🍋',name:'Jeruk',cat:'Buah',price:18000,unit:'kg',stock:25,stockStatus:'ok'},
+  {icon:'🧅',name:'Bawang Merah',cat:'Bumbu',price:30000,unit:'kg',stock:15,stockStatus:'ok'},
+  {icon:'🧄',name:'Bawang Putih',cat:'Bumbu',price:35000,unit:'kg',stock:6,stockStatus:'low'},
+  {icon:'🍚',name:'Beras',cat:'Sembako',price:14000,unit:'kg',stock:120,stockStatus:'ok'},
+  {icon:'🥚',name:'Telur Ayam',cat:'Sembako',price:28000,unit:'kg',stock:50,stockStatus:'ok'},
+  {icon:'🫙',name:'Minyak Goreng',cat:'Sembako',price:18000,unit:'liter',stock:40,stockStatus:'ok'},
+  {icon:'🍌',name:'Pisang',cat:'Buah',price:15000,unit:'sisir',stock:18,stockStatus:'ok'},
+  {icon:'🫚',name:'Gula Pasir',cat:'Sembako',price:14000,unit:'kg',stock:60,stockStatus:'ok'},
+];
+
+const topProducts = [
+  {name:'Beras',pct:92},{name:'Telur Ayam',pct:78},{name:'Tomat',pct:65},{name:'Bawang Merah',pct:58},{name:'Minyak Goreng',pct:51},
+];
+
+const weekDays=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+const weekData=[14,18,22,17,28,32,24];
+
+// ─── VIEWS ───
+function showView(id, el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  if(id==='chat') renderChat();
+  if(id==='products') renderProducts();
+  if(id==='analytics') renderAnalytics();
+}
+
+// ─── ORDERS ───
+function renderOrders(filter='semua'){
+  const tbody = document.getElementById('orderTable');
+  const filtered = filter==='semua' ? orders : orders.filter(o=>o.status===filter);
+  tbody.innerHTML = filtered.map(o=>`
+    <tr onclick="openPanel('${o.id}')">
+      <td><span class="order-id">${o.id}</span></td>
+      <td><div class="customer">${o.customer}</div><div class="phone">${o.phone}</div></td>
+      <td style="font-size:12.5px;color:var(--ink-soft)">${o.items.map(i=>i.name).join(', ').substring(0,40)}…</td>
+      <td><span class="price">Rp${o.total.toLocaleString('id-ID')}</span></td>
+      <td><span class="badge ${o.pay==='COD'?'cod':'paid'}">${o.pay}</span></td>
+      <td><span class="badge ${o.status}">${{new:'Baru',processing:'Diproses',sent:'Dikirim',done:'Selesai',cancel:'Dibatalkan'}[o.status]}</span></td>
+      <td style="font-family:var(--mono);font-size:12px;color:var(--ink-soft)">${o.time}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openPanel('${o.id}')">Detail</button></td>
+    </tr>`).join('');
+}
+
+function filterOrders(filter, el){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderOrders(filter);
+}
+
+// ─── ORDER PANEL ───
+function openPanel(id){
+  const o = orders.find(x=>x.id===id);
+  if(!o) return;
+  document.getElementById('panelTitle').textContent = 'Pesanan '+o.id;
+  document.getElementById('panelId').textContent = o.time+' · '+o.customer;
+
+  document.getElementById('panelCustomer').innerHTML = `
+    <div class="info-row"><span class="lbl">Nama</span><span class="val">${o.customer}</span></div>
+    <div class="info-row"><span class="lbl">WhatsApp</span><span class="val">${o.phone}</span></div>
+    <div class="info-row"><span class="lbl">Pembayaran</span><span class="badge ${o.pay==='COD'?'cod':'paid'}">${o.pay}</span></div>
+    <div class="info-row"><span class="lbl">Status</span><span class="badge ${o.status}">${{new:'Baru',processing:'Diproses',sent:'Dikirim',done:'Selesai',cancel:'Dibatalkan'}[o.status]}</span></div>`;
+
+  const itemsHTML = o.items.map(i=>`<div class="nota-item"><span>${i.name}</span><span style="font-family:var(--mono)">Rp${i.price.toLocaleString('id-ID')}</span></div>`).join('');
+  document.getElementById('panelNota').innerHTML = `<div class="nota-items">${itemsHTML}<div class="nota-total"><span>TOTAL</span><span>Rp${o.total.toLocaleString('id-ID')}</span></div></div>`;
+
+  document.getElementById('panelWAMsg').textContent =
+`Halo ${o.customer}! 👋\nBerikut nota belanjamu ya:\n\n${o.items.map(i=>`${i.name} — Rp${i.price.toLocaleString('id-ID')}`).join('\n')}\n\nTotal: Rp${o.total.toLocaleString('id-ID')}\nPembayaran: ${o.pay}\n\nPesanan sedang diproses, segera kami antar! 🛵`;
+
+  const actions = document.getElementById('panelActions');
+  if(o.status==='new'){
+    actions.innerHTML=`
+      <button class="btn btn-primary" onclick="updateStatus('${o.id}','processing')">✓ Proses Pesanan</button>
+      <button class="btn btn-ghost" onclick="sendWA('${o.id}')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3z"/></svg>
+        Kirim Nota via WA
+      </button>
+      <button class="btn btn-ghost" style="color:var(--red);border-color:var(--red-pale)" onclick="updateStatus('${o.id}','cancel')">Batalkan</button>`;
+  } else if(o.status==='processing'){
+    actions.innerHTML=`
+      <button class="btn btn-primary" onclick="updateStatus('${o.id}','sent')">🛵 Tandai Dikirim</button>
+      <button class="btn btn-ghost" onclick="sendWA('${o.id}')">Kirim Update WA</button>`;
+  } else if(o.status==='sent'){
+    actions.innerHTML=`<button class="btn btn-primary" onclick="updateStatus('${o.id}','done')">✓ Tandai Selesai</button>`;
+  } else {
+    actions.innerHTML=`<button class="btn btn-ghost" onclick="closePanel()">Tutup</button>`;
+  }
+  document.getElementById('orderPanel').classList.add('open');
+}
+
+function closePanel(){ document.getElementById('orderPanel').classList.remove('open'); }
+
+function updateStatus(id,status){
+  const o = orders.find(x=>x.id===id);
+  if(o){ o.status=status; renderOrders('semua'); closePanel(); toast(`Pesanan ${id} diperbarui ke ${status}`); }
+}
+
+function sendWA(id){
+  const o = orders.find(x=>x.id===id);
+  toast(`Nota ${o.id} dikirim ke ${o.phone} via WhatsApp`);
+}
+
+// ─── CHAT ───
+let currentChat = 0;
+let aiOn = true;
+
+function renderChat(){
+  const list = document.getElementById('chatList');
+  list.innerHTML = chats.map((c,i)=>`
+    <div class="chat-item ${i===currentChat?'active':''}" onclick="selectChat(${i})">
+      <div class="ci-top">
+        <span class="ci-name">${c.name}</span>
+        <span class="ci-time">${c.time}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="ci-preview">${c.preview}</span>
+        ${c.unread?`<span class="ci-unread">${c.unread}</span>`:''}
+      </div>
+    </div>`).join('');
+  renderMessages(currentChat);
+}
+
+function selectChat(i){
+  currentChat = i;
+  chats[i].unread = 0;
+  renderChat();
+  document.getElementById('chatName').textContent = chats[i].name;
+  document.getElementById('chatNum').textContent = chats[i].phone;
+  document.getElementById('chatAvatar').textContent = chats[i].name[0];
+  renderMessages(i);
+}
+
+function renderMessages(i){
+  const c = chats[i];
+  const box = document.getElementById('chatMessages');
+  box.innerHTML = c.msgs.map(m=>`
+    <div class="msg ${m.dir}">
+      ${m.dir==='ai'?'<div class="ai-label">⚡ AI Auto-Reply</div>':''}
+      <div class="msg-bubble">${m.text.replace(/\n/g,'<br>')}</div>
+      <div class="msg-meta">${m.time}</div>
+    </div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function toggleAI(){
+  aiOn = !aiOn;
+  const t = document.getElementById('aiToggle');
+  t.classList.toggle('on', aiOn);
+  toast('AI Auto-Reply ' + (aiOn ? 'diaktifkan' : 'dinonaktifkan'));
+}
+
+function sendAIReply(){
+  const c = chats[currentChat];
+  c.msgs.push({dir:'ai',text:'Baik kak! Pesanan sudah kami catat dan segera diproses ya 😊\nEstimasi pengiriman 1-2 jam.',time:'Barusan'});
+  renderMessages(currentChat);
+  toast('AI reply terkirim ke '+c.name);
+}
+
+function sendManualMsg(){
+  const inp = document.getElementById('chatInputField');
+  if(!inp.value.trim()) return;
+  chats[currentChat].msgs.push({dir:'out',text:inp.value,time:'Barusan'});
+  inp.value = '';
+  renderMessages(currentChat);
+  toast('Pesan terkirim');
+}
+
+// ─── PRODUCTS ───
+function renderProducts(){
+  document.getElementById('prodGrid').innerHTML = products.map(p=>`
+    <div class="prod-card">
+      <div class="prod-icon">${p.icon}</div>
+      <div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-cat">${p.cat}</div>
+      </div>
+      <div class="prod-price">Rp${p.price.toLocaleString('id-ID')} / ${p.unit}</div>
+      <div class="prod-foot">
+        <span class="prod-stock ${p.stockStatus==='low'?'low':''}">${p.stockStatus==='low'?'⚠ Stok tipis':'Stok: '+p.stock+' '+p.unit}</span>
+        <button class="btn btn-ghost btn-sm" onclick="toast('Edit produk ${p.name}')">Edit</button>
+      </div>
+    </div>`).join('');
+}
+
+// ─── ANALYTICS ───
+function renderAnalytics(){
+  const maxVal = Math.max(...weekData);
+  document.getElementById('barChart').innerHTML = weekData.map((v,i)=>`
+    <div class="bar-wrap">
+      <div class="bar" style="height:${(v/maxVal)*100}%"></div>
+      <div class="bar-label">${weekDays[i]}</div>
+    </div>`).join('');
+  document.getElementById('topItems').innerHTML = topProducts.map((p,i)=>`
+    <div class="top-item">
+      <span class="rank">0${i+1}</span>
+      <span class="name">${p.name}</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:${p.pct}%"></div></div>
+      <span class="count">${p.pct}</span>
+    </div>`).join('');
+}
+
+// ─── TOAST ───
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// Close panel on overlay click
+document.getElementById('orderPanel').addEventListener('click', function(e){
+  if(e.target===this) closePanel();
+});
+
+// Init
+renderOrders();
+</script>
+</body>
+</html>
